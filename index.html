@@ -411,6 +411,52 @@
       footer { padding: 26px 0 40px; color: var(--ink-3); font-size: 14px; }
       footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: space-between; }
 
+      /* Desktop presentation pass: wide screens only. Everything below
+         1024px keeps the existing design untouched; at desktop widths the
+         container widens so sections use the screen, the hero scales up,
+         and the fabrication rows grow taller with the extra width. The
+         justified packing and caption columns are unchanged. */
+      @media (min-width: 1024px) {
+        .wrap { max-width: 1360px; }
+        body { font-size: 18px; }
+        .topbar-in { padding-top: 14px; padding-bottom: 14px; }
+        .hero { padding: 64px 0 12px; }
+        h1 { font-size: 104px; }
+        .role { font-size: 34px; max-width: 24em; margin-top: 18px; }
+        .title-line { font-size: 19px; max-width: 52em; }
+        .pitch, .framing { font-size: 21px; max-width: 52em; }
+        .opportunities { font-size: 20px; max-width: 56em; }
+        .facts { margin-top: 36px; }
+        .fact { padding: 20px 22px; }
+        .fact .v { font-size: 18px; }
+        .contact-row { gap: 12px; }
+        .btn { min-height: 52px; padding: 12px 24px; font-size: 16px; }
+        section { padding: 56px 0 8px; }
+        h2 { font-size: 42px; }
+        .sec-note { font-size: 18px; max-width: 52em; }
+        .projects { grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+        .card-body { padding: 24px 26px 26px; }
+        .card h3 { font-size: 25px; }
+        .featured { margin-top: 28px; }
+        .featured-card .card-body, .bios-card .card-body { padding: 32px 34px 34px; }
+        .featured-card h3 { font-size: 30px; }
+        .fab-plate { margin-top: 42px; }
+        .fab-plate h3 { font-size: 23px; margin-bottom: 16px; }
+        .fab-grid { gap: 14px; }
+        .fab-row-group { column-gap: 8px; row-gap: 8px; }
+        .fab-caption { font-size: 14.5px; }
+        .job { grid-template-columns: 210px 1fr; gap: 8px 36px; padding: 24px 0; }
+        .job h3 { font-size: 20px; }
+        .skill-groups { gap: 28px; margin-top: 28px; }
+        .skill-group { padding: 22px 24px 24px; }
+        .edu { padding: 28px 30px; margin-top: 28px; }
+        .contact { padding: 44px 40px 38px; margin-top: 60px; }
+      }
+      @media (min-width: 1280px) {
+        .wrap { padding: 0 40px; }
+        h1 { font-size: 116px; }
+      }
+
       @media (max-width: 900px) {
         .featured-card { grid-template-columns: 1fr; }
         .featured-card > img { height: auto; }
