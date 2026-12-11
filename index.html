@@ -411,6 +411,55 @@
       footer { padding: 26px 0 40px; color: var(--ink-3); font-size: 14px; }
       footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: space-between; }
 
+      /* QR code overlay: opened by the QR code buttons, shows one large
+         code for this page on a white card so it stays scannable in
+         both color schemes. */
+      .qr-overlay {
+        position: fixed; inset: 0; z-index: 60;
+        background: rgba(16, 12, 9, 0.74);
+        display: flex; align-items: center; justify-content: center;
+        overflow-y: auto;
+        padding: 20px 20px max(20px, env(safe-area-inset-bottom, 0px));
+      }
+      .qr-overlay[hidden] { display: none; }
+      .qr-card {
+        position: relative; width: 100%; max-width: 430px;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 18px;
+        padding: 28px 28px 26px; text-align: center;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        animation: qr-in 0.18s ease-out;
+      }
+      @keyframes qr-in {
+        from { opacity: 0; transform: translateY(10px) scale(0.98); }
+        to { opacity: 1; transform: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .qr-card { animation: none; }
+      }
+      .qr-card h2 { font-size: 25px; line-height: 1.2; margin: 0 40px; }
+      .qr-sub { color: var(--ink-2); margin: 8px 0 0; font-size: 16px; }
+      .qr-frame {
+        background: #ffffff; border: 1px solid var(--line);
+        border-radius: 14px; padding: 14px;
+        margin: 20px auto 0; max-width: 348px;
+      }
+      .qr-frame img { display: block; width: 100%; height: auto; }
+      .qr-url {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 15px; font-weight: 600; margin: 16px 0 0;
+        overflow-wrap: anywhere;
+      }
+      .qr-close-x {
+        position: absolute; top: 10px; right: 10px;
+        width: 44px; height: 44px;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: none; border: none; border-radius: 10px;
+        color: var(--ink-2); cursor: pointer;
+      }
+      .qr-close-x:hover { color: var(--accent); background: var(--accent-soft); }
+      .qr-done { margin-top: 20px; width: 100%; }
+
       /* Desktop presentation pass: wide screens only. Everything below
          1024px keeps the existing design untouched; at desktop widths the
          container widens so sections use the screen, the hero scales up,
@@ -515,6 +564,7 @@
         <div class="contact-row">
           <a class="btn primary" href="https://www.linkedin.com/in/mematron" target="_blank" rel="noopener">LinkedIn profile</a>
           <button class="btn js-copy-email" type="button">Copy email</button>
+          <button class="btn js-show-qr" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 2h9v9H2V2zm2 2v5h5V4H4zm9-2h9v9h-9V2zm2 2v5h5V4h-5zM2 13h9v9H2v-9zm2 2v5h5v-5H4z"/><path d="M14 14h3v3h-3zM20 14h2v2h-2zM14 20h2v2h-2zM18 18h4v4h-4z"/></svg>QR code</button>
           <a class="btn" href="#work">See the work</a>
         </div>
       </header>
@@ -1434,6 +1484,7 @@
           <a class="btn" href="https://www.artstation.com/mematron" target="_blank" rel="noopener">ArtStation</a>
           <a class="btn" href="https://linktr.ee/mematron" target="_blank" rel="noopener">Linktree, all links</a>
           <button class="btn js-copy-email" type="button">Copy email</button>
+          <button class="btn js-show-qr" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 2h9v9H2V2zm2 2v5h5V4H4zm9-2h9v9h-9V2zm2 2v5h5V4h-5zM2 13h9v9H2v-9zm2 2v5h5v-5H4z"/><path d="M14 14h3v3h-3zM20 14h2v2h-2zM14 20h2v2h-2zM18 18h4v4h-4z"/></svg>QR code</button>
         </div>
       </div>
 
@@ -1445,6 +1496,17 @@
         <span>ARMINTA is running now: <a href="https://mematron.github.io/arminta-status/" target="_blank" rel="noopener">see it live</a>.</span>
       </div>
     </footer>
+
+    <div class="qr-overlay" id="qr-overlay" hidden>
+      <div class="qr-card" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+        <button class="qr-close-x js-close-qr" type="button" aria-label="Close QR code"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
+        <h2 id="qr-title">Scan to open this page</h2>
+        <p class="qr-sub">Point a phone camera at the code and this portfolio opens on that phone.</p>
+        <div class="qr-frame"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABcgAAAXIAQAAAACmTBDWAAAIOUlEQVR4nO3dwW7bOBRAUXrQ///lzC5qNSQjN8CdEDhnUaSyLF9w+0Dq9TEO9c//HfDXlPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPd+zS6+vv7e7bWjr89ry+/ePr0e8P6vjTFOXnPlPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lvek8dIwxn0GOMX6fX74mH+znnNdQ9Hbzg1+7OXfNlfeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPfW89Axxn+mkR+T/z7YEHqbkT6dfS7vG2OcvObKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe1/MQ59aHp+7n6DuJ55756658p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8t635qG3k3M/JtfG5IPr2necu+bKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe1/MQ/dTy+Wns8no/nDdB792c+6aK+8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe+t56H70eV1y+w1oZfl1tDZi0Xfcu6aK+8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe+9vn1u7W/P+vzrNuf8WP31HeeuufKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvLedH/ofoj5/jhztvlz9pTZntHlD5275sp7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p77+0Pnb0IdPaAB4PN5Xz16VD03DVX3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lvPQ/dv9JwNRZeTzOVfD558Xbs5d82V95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU957sD30wnJyNQp9aHsLrvNyfRnlPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU9579zyb+0Pvd03G2cuv7b87tMzec9dc+U95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeW9X7OL+1Ntl6PQ2fzywebPt07OvZy75sp7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7T/aH7s/BXb4X9Onpt/uHzh41xjh5zZX3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3nuwPfXqq7ZjcN/68Zb+j9MGjLueuufKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvLeF/tD90fWXv7yLaSzB3h/6M+lvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7x3bvl0f+jlNs588OrQ283794fuf9f7Q38a5T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeW9c8u/OC/3du3212zY+fr6g9l3n76t9HLumivvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvTeeh+wnlftvm/tPZtPTB3HTm3DVX3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3pu+P/St8233Z+i+v/lzOQC9OXfNlfeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPfW+0MfXHt9/vNgP+f1jeVDZ2fyLh967por7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p763fH7r38fnP7ebZXtDrv7Mn719AunTumivvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvTeehY4zNRs/Z3s3920DH9oPlD+23mp675sp7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p763noGOP5+bZL+xeGzq49HZmeu+bKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe1/MQ/duo8v9JtH9nHN56u7SuWuuvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvPeteeg157ymoE+HovvjePfbSscYJ6+58p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8t4X89D9Kzxnw87lEbivPz9dzk3H5JaZc9dceU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeW89D31wZO37k8zlobnvP+rcNVfeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPeU95T3lPee+13gP5g56658p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8p7ynvKe8t6/1U/GrOwwZ68AAAAASUVORK5CYII=" alt="QR code linking to this portfolio at mematron.github.io/portfolio" width="1480" height="1480" /></div>
+        <p class="qr-url">mematron.github.io/portfolio</p>
+        <button class="btn primary qr-done js-close-qr" type="button">Close</button>
+      </div>
+    </div>
 
     <script>
       (function () {
@@ -1486,6 +1548,34 @@
               setTimeout(function () { el.textContent = original; }, 2200);
             });
           });
+        });
+        // QR code overlay: the code itself is a fixed image for this
+        // page's public address, baked in at build time.
+        var overlay = document.getElementById('qr-overlay');
+        var lastFocus = null;
+        function openQr() {
+          lastFocus = document.activeElement;
+          overlay.hidden = false;
+          document.body.style.overflow = 'hidden';
+          var x = overlay.querySelector('.qr-close-x');
+          if (x) { x.focus(); }
+        }
+        function closeQr() {
+          overlay.hidden = true;
+          document.body.style.overflow = '';
+          if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+        }
+        Array.prototype.forEach.call(document.querySelectorAll('.js-show-qr'), function (el) {
+          el.addEventListener('click', openQr);
+        });
+        Array.prototype.forEach.call(overlay.querySelectorAll('.js-close-qr'), function (el) {
+          el.addEventListener('click', closeQr);
+        });
+        overlay.addEventListener('click', function (e) {
+          if (e.target === overlay) { closeQr(); }
+        });
+        document.addEventListener('keydown', function (e) {
+          if ((e.key === 'Escape' || e.key === 'Esc') && !overlay.hidden) { closeQr(); }
         });
       })();
     </script>
