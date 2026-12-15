@@ -27,6 +27,8 @@
         --focus: #bc4c08;
         --apple-border: #486581;
         --apple-bg: #edf1f3;
+        --builds-border: #5f7248;
+        --builds-bg: #edf0e3;
         color-scheme: light;
       }
       @media (prefers-color-scheme: dark) {
@@ -45,6 +47,8 @@
           --focus: #f08a3c;
           --apple-border: #7d9db5;
           --apple-bg: #1b222a;
+          --builds-border: #9db38a;
+          --builds-bg: #1e241a;
           color-scheme: dark;
         }
       }
@@ -445,6 +449,57 @@
         .apple-group { padding: 34px 30px 36px; margin-top: 48px; }
         .apple-group .fab-plate { padding: 22px 22px 24px; margin-top: 24px; }
         .apple-group-intro { font-size: 17.5px; }
+      }
+
+      /* The Builds group: same banded treatment as the Technasis and
+         Apple groups, in a muted sage green that sits between the
+         Technasis orange and the Apple steel blue, so the hand-built
+         pieces read as their own body of work. */
+      .builds-group {
+        margin-top: 38px;
+        border: 2px solid var(--builds-border);
+        background: var(--builds-bg);
+        border-radius: 18px;
+        padding: 26px 22px 28px;
+      }
+      .builds-group-head {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 16px;
+        margin-bottom: 4px;
+      }
+      .builds-group-head h3 {
+        font-size: clamp(28px, 4vw, 34px);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: 0;
+        color: var(--ink);
+      }
+      .builds-group-intro {
+        font-size: 16.5px;
+        line-height: 1.55;
+        color: var(--ink-2);
+        margin: 10px 0 0;
+        max-width: 46em;
+      }
+      .builds-group .fab-plate {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 18px 20px;
+        margin-top: 20px;
+      }
+      .builds-group .fab-plate:first-of-type {
+        margin-top: 18px;
+      }
+      @media (max-width: 760px) {
+        .builds-group { padding: 20px 14px 22px; border-radius: 14px; }
+        .builds-group .fab-plate { padding: 14px 12px 16px; }
+      }
+      @media (min-width: 1024px) {
+        .builds-group { padding: 34px 30px 36px; margin-top: 48px; }
+        .builds-group .fab-plate { padding: 22px 22px 24px; margin-top: 24px; }
+        .builds-group-intro { font-size: 17.5px; }
       }
 
       /* Track record */
@@ -881,6 +936,11 @@
       <section aria-labelledby="fabrication-h">
         <div class="sec-head"><h2 id="fabrication-h">Fabrication</h2></div>
         <p class="sec-note">Fabricator and maker. Thirty years of one-off, technically demanding pieces that have to work in the real world: props built by hand, stores pre-visualized before they opened, vehicles designed for games, all of it modeled, drawn, and rendered before it was built.</p>
+        <div class="builds-group" aria-labelledby="builds-group-h">
+          <div class="builds-group-head">
+            <h3 id="builds-group-h">The Builds</h3>
+            <p class="builds-group-intro">The pieces I built by hand: the suit, the rig, the sets, and the backpack. Found, fabricated, and purchased parts.</p>
+          </div>
         <article class="fab-plate">
           <h3>The Pressure Suit</h3>
           <div class="fab-grid">
@@ -1040,6 +1100,7 @@
             </div>
           </div>
         </article>
+        </div>
         <div class="apple-group" aria-labelledby="apple-group-h">
           <div class="apple-group-head">
             <h3 id="apple-group-h">Apple Store, Retail Design</h3>
@@ -1128,7 +1189,6 @@
             </div>
           </div>
         </article>
-        </div>
         <article class="fab-plate">
           <h3>MacBook Air (11-inch, Mid 2011)</h3>
           <div class="fab-grid">
@@ -1148,6 +1208,7 @@
             </div>
           </div>
         </article>
+        </div>
         <div class="technasis-group" aria-labelledby="technasis-group-h">
           <div class="technasis-group-head">
             <h3 id="technasis-group-h">Technasis</h3>
@@ -1353,6 +1414,7 @@
               </figure>
               <p class="fab-caption" style="--col:3; --span:1">The same model rendered.</p>
             </div>
+            <p class="fab-caption">I modeled this one at Splat Ink, for their website, off a copier in the office. The whole office watched. I model the way other people sketch, fast.</p>
           </div>
         </article>
         <article class="fab-plate">
