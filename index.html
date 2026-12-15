@@ -31,6 +31,15 @@
         --builds-bg: #edf0e3;
         --bios-border: #73507a;
         --bios-bg: #f0eaf2;
+        --closing-border: #40655f;
+        --closing-bg: #eaf0ed;
+        --step-1: #3f5a68;
+        --step-2: #435e66;
+        --step-3: #476263;
+        --step-4: #4a6661;
+        --step-5: #4e6a5e;
+        --step-6: #516e5c;
+        --step-7: #557259;
         color-scheme: light;
       }
       @media (prefers-color-scheme: dark) {
@@ -53,6 +62,15 @@
           --builds-bg: #1e241a;
           --bios-border: #b294c0;
           --bios-bg: #221a28;
+          --closing-border: #7ba79d;
+          --closing-bg: #17211e;
+          --step-1: #46626e;
+          --step-2: #49666b;
+          --step-3: #4d6a67;
+          --step-4: #506e63;
+          --step-5: #54725f;
+          --step-6: #57765b;
+          --step-7: #5b7a58;
           color-scheme: dark;
         }
       }
@@ -601,6 +619,43 @@
       .edu p { color: var(--ink-2); margin: 5px 0 0; }
       .edu p strong { color: var(--ink); }
 
+      /* Closing group: Elsewhere and Talk to me in one banded group,
+         the same treatment as the BIOS and Fabrication groups, in a
+         muted deep teal that complements the plum, sage, steel blue,
+         and orange bands. The buttons inside are filled with a gentle
+         tonal ramp through one muted family, slate teal easing into
+         sage, close low-saturation steps so the row reads as one
+         graded set rather than separate colors. */
+      .closing-group {
+        margin-top: 44px;
+        border: 2px solid var(--closing-border);
+        background: var(--closing-bg);
+        border-radius: 18px;
+        padding: 26px 22px 28px;
+      }
+      .closing-group section { padding-top: 0; }
+      .closing-group .contact { margin-top: 26px; }
+      .closing-group .contact-row > .btn {
+        color: #ffffff; border-color: transparent;
+      }
+      .closing-group .contact-row > .btn:hover {
+        color: #ffffff; border-color: transparent; filter: brightness(1.09);
+      }
+      .closing-group .contact-row > .btn:nth-child(1) { background: var(--step-1); }
+      .closing-group .contact-row > .btn:nth-child(2) { background: var(--step-2); }
+      .closing-group .contact-row > .btn:nth-child(3) { background: var(--step-3); }
+      .closing-group .contact-row > .btn:nth-child(4) { background: var(--step-4); }
+      .closing-group .contact-row > .btn:nth-child(5) { background: var(--step-5); }
+      .closing-group .contact-row > .btn:nth-child(6) { background: var(--step-6); }
+      .closing-group .contact-row > .btn:nth-child(7) { background: var(--step-7); }
+      @media (max-width: 760px) {
+        .closing-group { padding: 20px 14px 22px; border-radius: 14px; }
+      }
+      @media (min-width: 1024px) {
+        .closing-group { padding: 34px 30px 36px; margin-top: 60px; }
+        .closing-group .contact { margin-top: 30px; }
+      }
+
       /* Bottom contact */
       .contact {
         margin: 44px 0 0; background: var(--ink); color: var(--bg);
@@ -955,7 +1010,7 @@
               <div class="tags"><span class="tag">Album</span><span class="tag">Sonification</span><span class="tag">Soundtrack</span><span class="tag">CD Baby</span></div>
               <div class="card-links">
                 <a class="btn primary" href="https://mematron.hearnow.com/" target="_blank" rel="noopener">Listen on HearNow</a>
-                <a class="btn" href="https://ardorlyceum.itch.io/bios/devlog/1482821/system-update-master-registry-lyric-database-uplink-active" target="_blank" rel="noopener">Master Registry on itch.io</a>
+                <a class="btn primary" href="https://ardorlyceum.itch.io/bios/devlog/1482821/system-update-master-registry-lyric-database-uplink-active" target="_blank" rel="noopener">Master Registry on itch.io</a>
               </div>
             </div>
           </article>
@@ -1752,6 +1807,8 @@
         </div>
       </section>
 
+      <div class="closing-group">
+
       <section aria-labelledby="elsewhere-h">
         <div class="sec-head"><h2 id="elsewhere-h">Elsewhere</h2></div>
         <div class="contact-row">
@@ -1776,6 +1833,8 @@
           <button class="btn js-copy-email" type="button">Copy email</button>
           <button class="btn js-show-qr" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 2h9v9H2V2zm2 2v5h5V4H4zm9-2h9v9h-9V2zm2 2v5h5V4h-5zM2 13h9v9H2v-9zm2 2v5h5v-5H4z"/><path d="M14 14h3v3h-3zM20 14h2v2h-2zM14 20h2v2h-2zM18 18h4v4h-4z"/></svg>QR code</button>
         </div>
+      </div>
+
       </div>
 
     </main>
