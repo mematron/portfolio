@@ -25,6 +25,8 @@
         --accent-soft: #fbeadd;
         --chip: #f1ede4;
         --focus: #bc4c08;
+        --apple-border: #486581;
+        --apple-bg: #edf1f3;
         color-scheme: light;
       }
       @media (prefers-color-scheme: dark) {
@@ -41,6 +43,8 @@
           --accent-soft: #332216;
           --chip: #26211d;
           --focus: #f08a3c;
+          --apple-border: #7d9db5;
+          --apple-bg: #1b222a;
           color-scheme: dark;
         }
       }
@@ -391,6 +395,56 @@
         .fab-row-group { grid-template-columns: 1fr; row-gap: 6px; }
         .fab-row-group .fab-item,
         .fab-row-group .fab-caption { grid-column: 1; grid-row: auto; }
+      }
+
+      /* Apple Store group: same banded treatment as the Technasis group,
+         in a cooler steel tone that complements the Technasis orange, so
+         the retail design plates read as their own body of work. */
+      .apple-group {
+        margin-top: 38px;
+        border: 2px solid var(--apple-border);
+        background: var(--apple-bg);
+        border-radius: 18px;
+        padding: 26px 22px 28px;
+      }
+      .apple-group-head {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 16px;
+        margin-bottom: 4px;
+      }
+      .apple-group-head h3 {
+        font-size: clamp(28px, 4vw, 34px);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: 0;
+        color: var(--ink);
+      }
+      .apple-group-intro {
+        font-size: 16.5px;
+        line-height: 1.55;
+        color: var(--ink-2);
+        margin: 10px 0 0;
+        max-width: 46em;
+      }
+      .apple-group .fab-plate {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 18px 20px;
+        margin-top: 20px;
+      }
+      .apple-group .fab-plate:first-of-type {
+        margin-top: 18px;
+      }
+      @media (max-width: 760px) {
+        .apple-group { padding: 20px 14px 22px; border-radius: 14px; }
+        .apple-group .fab-plate { padding: 14px 12px 16px; }
+      }
+      @media (min-width: 1024px) {
+        .apple-group { padding: 34px 30px 36px; margin-top: 48px; }
+        .apple-group .fab-plate { padding: 22px 22px 24px; margin-top: 24px; }
+        .apple-group-intro { font-size: 17.5px; }
       }
 
       /* Track record */
@@ -986,6 +1040,11 @@
             </div>
           </div>
         </article>
+        <div class="apple-group" aria-labelledby="apple-group-h">
+          <div class="apple-group-head">
+            <h3 id="apple-group-h">Apple Store, Retail Design</h3>
+            <p class="apple-group-intro">My Apple Store work: the Fifth Avenue store pre-visualized before it opened, the glass cube, and the store fixtures.</p>
+          </div>
         <article class="fab-plate">
           <h3>Apple Store Fifth Avenue, Pre-Visualization</h3>
           <div class="fab-grid">
@@ -1069,6 +1128,7 @@
             </div>
           </div>
         </article>
+        </div>
         <article class="fab-plate">
           <h3>MacBook Air (11-inch, Mid 2011)</h3>
           <div class="fab-grid">
