@@ -108,26 +108,25 @@
         color: var(--ink); margin-right: auto;
       }
       .topbar .who span { color: var(--ink-3); font-weight: 400; }
-      .toplinks { display: flex; flex-wrap: wrap; gap: 2px 4px; }
-      .toplinks a {
-        display: inline-flex; align-items: center; min-height: 36px;
-        padding: 4px 10px; font-size: 14px; font-weight: 600;
-        color: var(--ink-2); text-decoration: none; border-radius: 6px;
-      }
-      .toplinks a:hover { color: var(--accent); background: var(--accent-soft); }
-      .toplinks a.resume {
-        color: var(--accent); font-weight: 700;
-        border: 1px solid var(--accent); border-radius: 999px;
-        padding: 4px 14px;
-      }
-      .toplinks a.resume:hover { background: var(--accent); color: var(--accent-ink); }
-      .toplinks button {
-        display: inline-flex; align-items: center; min-height: 36px;
-        padding: 4px 10px; font-size: 14px; font-weight: 600;
-        color: var(--ink-2); background: none; border: none; border-radius: 6px;
+      .toplinks { display: flex; flex-wrap: wrap; gap: 6px; }
+      .toplinks a, .toplinks button {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 36px; padding: 6px 14px;
+        font-size: 14px; font-weight: 700; line-height: 1.2;
+        color: #ffffff; text-decoration: none;
+        border: 1px solid transparent; border-radius: 999px;
         cursor: pointer; font-family: inherit;
       }
-      .toplinks button:hover { color: var(--accent); background: var(--accent-soft); }
+      .toplinks a:hover, .toplinks button:hover {
+        color: #ffffff; filter: brightness(1.09);
+      }
+      .toplinks > :nth-child(1) { background: #bc4c08; }
+      .toplinks > :nth-child(2) { background: #486581; }
+      .toplinks > :nth-child(3) { background: #3f5a68; }
+      .toplinks > :nth-child(4) { background: #73507a; }
+      .toplinks > :nth-child(5) { background: #5f7248; }
+      .toplinks > :nth-child(6) { background: #40655f; }
+      .toplinks > :nth-child(7) { background: #557259; }
 
       /* Hero */
       .hero { padding: 44px 0 8px; }
