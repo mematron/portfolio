@@ -33,13 +33,6 @@
         --bios-bg: #f0eaf2;
         --closing-border: #40655f;
         --closing-bg: #eaf0ed;
-        --step-1: #3f5a68;
-        --step-2: #435e66;
-        --step-3: #476263;
-        --step-4: #4a6661;
-        --step-5: #4e6a5e;
-        --step-6: #516e5c;
-        --step-7: #557259;
         color-scheme: light;
       }
       @media (prefers-color-scheme: dark) {
@@ -64,13 +57,6 @@
           --bios-bg: #221a28;
           --closing-border: #7ba79d;
           --closing-bg: #17211e;
-          --step-1: #46626e;
-          --step-2: #49666b;
-          --step-3: #4d6a67;
-          --step-4: #506e63;
-          --step-5: #54725f;
-          --step-6: #57765b;
-          --step-7: #5b7a58;
           color-scheme: dark;
         }
       }
@@ -188,11 +174,11 @@
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
         min-height: 48px; padding: 10px 20px;
         font-size: 15.5px; font-weight: 700; text-decoration: none;
-        border-radius: 10px; border: 1px solid var(--line);
-        background: var(--surface); color: var(--ink);
+        border-radius: 10px; border: 1px solid var(--accent);
+        background: var(--accent); color: var(--accent-ink);
         cursor: pointer; font-family: inherit;
       }
-      .btn:hover { border-color: var(--accent); color: var(--accent); }
+      .btn:hover { color: var(--accent-ink); filter: brightness(1.07); }
       .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
       .btn.primary:hover { color: var(--accent-ink); filter: brightness(1.07); }
       .btn svg { width: 17px; height: 17px; flex: none; }
@@ -676,10 +662,8 @@
       /* Closing group: Elsewhere and Talk to me in one banded group,
          the same treatment as the BIOS and Fabrication groups, in a
          muted deep teal that complements the plum, sage, steel blue,
-         and orange bands. The buttons inside are filled with a gentle
-         tonal ramp through one muted family, slate teal easing into
-         sage, close low-saturation steps so the row reads as one
-         graded set rather than separate colors. */
+         and orange bands. The buttons inside use the page accent,
+         the same filled color as every other button on the page. */
       .closing-group {
         margin-top: 44px;
         border: 2px solid var(--closing-border);
@@ -690,18 +674,11 @@
       .closing-group section { padding-top: 0; }
       .closing-group .contact { margin-top: 26px; }
       .closing-group .contact-row > .btn {
-        color: #ffffff; border-color: transparent;
+        background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
       }
       .closing-group .contact-row > .btn:hover {
-        color: #ffffff; border-color: transparent; filter: brightness(1.09);
+        color: var(--accent-ink); border-color: var(--accent); filter: brightness(1.09);
       }
-      .closing-group .contact-row > .btn:nth-child(1) { background: var(--step-1); }
-      .closing-group .contact-row > .btn:nth-child(2) { background: var(--step-2); }
-      .closing-group .contact-row > .btn:nth-child(3) { background: var(--step-3); }
-      .closing-group .contact-row > .btn:nth-child(4) { background: var(--step-4); }
-      .closing-group .contact-row > .btn:nth-child(5) { background: var(--step-5); }
-      .closing-group .contact-row > .btn:nth-child(6) { background: var(--step-6); }
-      .closing-group .contact-row > .btn:nth-child(7) { background: var(--step-7); }
       @media (max-width: 760px) {
         .closing-group { padding: 20px 14px 22px; border-radius: 14px; }
       }
