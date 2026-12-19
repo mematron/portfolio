@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Jason German, Creative Technologist in San Diego, CA. Builder of ARMINTA, an autonomous AI that learns 24/7, plus SUKOSHI, Integument on Steam, and BIOS of Being. Open to opportunities in Creative Technology, Applied AI, Autonomous Systems and R&amp;D. Remote, anywhere." />
+    <meta name="description" content="Jason German, Creative Technologist in San Diego, CA. Builder of ARMINTA, an autonomous AI that learns 24/7, plus SUKOSHI, Integument on Steam, and BIOS of Being. Open to opportunities in Creative Technology, Applied AI, Autonomous Systems and R&amp;D." />
     <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/8386880?v=4&amp;s=64" />
     <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/8386880?v=4&amp;s=180" />
     <title>Jason German, Creative Technologist &amp; AI Architect / Illustrator</title>
@@ -155,7 +155,7 @@
       .tech-line { font-size: 14.5px; color: var(--ink-2); margin: 16px 0 0; line-height: 1.55; }
       .tech-line strong { color: var(--ink); font-weight: 700; }
       .facts {
-        display: grid; grid-template-columns: repeat(4, 1fr);
+        display: grid; grid-template-columns: repeat(3, 1fr);
         gap: 1px; background: var(--line);
         border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
         margin: 30px 0 0;
@@ -182,6 +182,36 @@
       .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
       .btn.primary:hover { color: var(--accent-ink); filter: brightness(1.07); }
       .btn svg { width: 17px; height: 17px; flex: none; }
+
+      /* Start here row: three linked picture cards under the headline,
+         in the page's card styling with the flat burnt orange label bar. */
+      .start-here { margin: 30px 0 0; }
+      .start-here h2 {
+        font-size: clamp(21px, 3vw, 26px); font-weight: 800;
+        letter-spacing: -0.015em; margin: 0 0 14px; line-height: 1.15;
+      }
+      .start-here-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+      }
+      .start-card {
+        display: flex; flex-direction: column;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 16px; overflow: hidden; text-decoration: none;
+      }
+      .start-card img {
+        width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;
+        background: #191512;
+      }
+      .start-card .start-label {
+        display: flex; align-items: center; justify-content: center;
+        min-height: 48px; padding: 10px 16px;
+        background: var(--accent); color: var(--accent-ink);
+        font-size: 16.5px; font-weight: 700; text-align: center; line-height: 1.25;
+      }
+      .start-card:hover .start-label { filter: brightness(1.07); }
+      @media (max-width: 760px) {
+        .start-here-grid { grid-template-columns: 1fr; }
+      }
 
       /* Sections */
       section { padding: 40px 0 4px; }
@@ -841,7 +871,7 @@
       <div class="wrap topbar-in">
         <div class="who">JASON GERMAN <span>/ MEMATRON</span></div>
         <nav class="toplinks" aria-label="Contact links">
-          <a class="resume" href="https://mematron.github.io/portfolio/jason-german-resume-v55.pdf" target="_blank" rel="noopener">Résumé</a>
+          <a class="resume" href="https://mematron.github.io/portfolio/jason-german-resume-v56.pdf" target="_blank" rel="noopener">Résumé</a>
           <a href="https://www.linkedin.com/in/mematron" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/mematron" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.artstation.com/mematron" target="_blank" rel="noopener">ArtStation</a>
@@ -858,14 +888,32 @@
         <span class="status"><span class="dot" aria-hidden="true"></span> Open to work · Remote, anywhere</span>
         <h1>Jason German</h1>
         <p class="role">I build machines that learn and worlds you can touch.</p>
-        <p class="title-line">Creative Technologist &amp; AI Architect / Autonomous Systems Developer / Illustrator. <em>Autonomous AI</em> that learns 24/7, <em>interactive 3D</em> that feels alive.</p>
+
+        <div class="start-here">
+          <h2>Start here</h2>
+          <div class="start-here-grid">
+            <a class="start-card" href="https://mematron.github.io/arminta-status/" target="_blank" rel="noopener">
+              <img src="assets/img-2a1659136426.jpg" alt="Two views of Jason's autonomous agent: the ARMINTA terminal above, and the top of its live status dashboard below, showing the ARMINTA name and its live stats" width="1600" height="1397" />
+              <span class="start-label">ARMINTA</span>
+            </a>
+            <a class="start-card" href="#integument">
+              <img src="assets/img-03f90f9f0ded.jpg" alt="Two views of Integument: a face analysis screen above, with a DNA helix, skin cross-section, and labeled creature diagram beside a close-up face, and a labeled creature scene below showing the Meddigagoe lifeform among scanned skin lifeforms" width="6439" height="1000" loading="lazy" />
+              <span class="start-label">Integument</span>
+            </a>
+            <a class="start-card" href="#ascii-superuser">
+              <img src="assets/img-d0bc1e4636ef.jpg" alt="Actor Elder Caballero wearing the full costume alone on the blue backdrop: full-face mask on, quilted vest, hip pouch, and strapped leg panels, the backdrop walls dotted with tracking markers" width="1195" height="1600" loading="lazy" />
+              <span class="start-label">ASCII: Superuser</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="title-line">Creative Technologist and AI Architect / Illustrator. <em>Autonomous AI</em> that learns 24/7, <em>interactive 3D</em> that feels alive.</p>
         <p class="pitch">Thirty years across software, interactive systems, illustration, and physical fabrication.</p>
-        <p class="opportunities">Open to opportunities in Creative Technology, Applied AI, Autonomous Systems and Research &amp; Development. Remote, anywhere.</p>
+        <p class="opportunities">Open to opportunities in Creative Technology, Applied AI, Autonomous Systems and Research &amp; Development.</p>
         <p class="framing">Artist and programmer, both, my whole life. I wrote my first AI at 12, on a TI-99/4A, in 1982, and I have painted and coded side by side ever since. Each side shapes the other: I code the way I paint, by instinct and feel, and that is why my homebrew autonomous agents have functional emotional and dream states.</p>
 
         <div class="facts" role="list" aria-label="Quick facts">
           <div class="fact" role="listitem"><p class="k">Based in</p><p class="v">San Diego, CA</p></div>
-          <div class="fact" role="listitem"><p class="k">Works</p><p class="v">Remote, anywhere</p></div>
           <div class="fact" role="listitem"><p class="k">Experience</p><p class="v">30+ years</p></div>
           <div class="fact" role="listitem"><p class="k">Currently</p><p class="v">Creative Technologist &amp; AI Architect, Mematron</p></div>
         </div>
@@ -922,6 +970,24 @@
 
         <div class="projects">
 
+          <article class="card" id="integument">
+            <img class="natural" src="assets/img-03f90f9f0ded.jpg" alt="Two views of Integument: a face analysis screen above, with a DNA helix, skin cross-section, and labeled creature diagram beside a close-up face, and a labeled creature scene below showing the Meddigagoe lifeform among scanned skin lifeforms" width="6439" height="1000" loading="lazy" />
+            <div class="card-body">
+              <div class="card-top"><h3>Integument</h3><span class="kind">On Steam</span></div>
+              <p class="what">A living illustration on Steam: an interactive sci-fi microscope interface where patterns and shapes reveal the lifeforms on your skin, also known as Integument. Its DLC, Database: Gates, is a second game in its own right, and it has its own card below. I did the story, art, code, animation, 3D models, voiceovers, and music.</p>
+              <ul class="proof">
+                <li><strong>Released on Steam</strong> in January 2023, free to download</li>
+                <li>An interactive illustration built as a microscope interface</li>
+                <li>Art, code, and sound by Jason German</li>
+              </ul>
+              <div class="tags"><span class="tag">Interactive 3D</span><span class="tag">Illustration</span><span class="tag">Steam release</span></div>
+              <div class="card-links">
+                <a class="btn primary" href="https://store.steampowered.com/app/2138990" target="_blank" rel="noopener">View on Steam</a>
+                <a class="btn primary" href="https://store.steampowered.com/app/2139080/" target="_blank" rel="noopener">Database: Gates DLC</a>
+              </div>
+            </div>
+          </article>
+
           <article class="card">
             <img class="natural" src="assets/img-24bda09a4dd0.jpg" alt="Two views of SUKOSHI: the full app on the left with its controls, knowledge list, and activity log, and a zoomed Concept Graph on the right showing the node web around Ocean, Internet, and Love" width="2620" height="1145" loading="lazy" />
             <div class="card-body">
@@ -939,24 +1005,6 @@
               <div class="tags"><span class="tag">JavaScript</span><span class="tag">Q-learning</span><span class="tag">Genetic algorithms</span><span class="tag">D3.js</span></div>
               <div class="card-links">
                 <a class="btn primary" href="https://ardorlyceum.itch.io/sukoshi" target="_blank" rel="noopener">Try it on itch.io</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <img class="natural" src="assets/img-03f90f9f0ded.jpg" alt="Two views of Integument: a face analysis screen above, with a DNA helix, skin cross-section, and labeled creature diagram beside a close-up face, and a labeled creature scene below showing the Meddigagoe lifeform among scanned skin lifeforms" width="6439" height="1000" loading="lazy" />
-            <div class="card-body">
-              <div class="card-top"><h3>Integument</h3><span class="kind">On Steam</span></div>
-              <p class="what">A living illustration on Steam: an interactive sci-fi microscope interface where patterns and shapes reveal the lifeforms on your skin, also known as Integument. Its DLC, Database: Gates, is a second game in its own right, and it has its own card below. I did the story, art, code, animation, 3D models, voiceovers, and music.</p>
-              <ul class="proof">
-                <li><strong>Released on Steam</strong> in January 2023, free to download</li>
-                <li>An interactive illustration built as a microscope interface</li>
-                <li>Art, code, and sound by Jason German</li>
-              </ul>
-              <div class="tags"><span class="tag">Interactive 3D</span><span class="tag">Illustration</span><span class="tag">Steam release</span></div>
-              <div class="card-links">
-                <a class="btn primary" href="https://store.steampowered.com/app/2138990" target="_blank" rel="noopener">View on Steam</a>
-                <a class="btn primary" href="https://store.steampowered.com/app/2139080/" target="_blank" rel="noopener">Database: Gates DLC</a>
               </div>
             </div>
           </article>
@@ -1105,7 +1153,7 @@
             </div>
           </div>
         </article>
-        <article class="fab-plate">
+        <article class="fab-plate" id="ascii-superuser">
           <h3>ASCII: Superuser</h3>
           <p style="font-size:16.5px;line-height:1.55;color:var(--ink-2);margin:0 0 16px;max-width:46em">ASCII: Superuser was a science fiction series shot in New York in 2011, part live action and part animation. I was its production designer, and I designed the overall look of the production.</p>
           <div class="fab-grid">
@@ -1120,38 +1168,38 @@
             </div>
             <div class="fab-row-group" style="--cols:0.8824fr 0.8199fr 0.864fr">
               <figure class="fab-item" style="--ar:0.8824; --col:1">
-                <img src="assets/img-99ac025c4724.jpg" alt="The Portable Life Support System worn in profile: the pack on the back, the full-face mask on, and the tube running between them" width="240" height="272" loading="lazy" />
+                <img src="assets/img-99ac025c4724.jpg" alt="Actor Elder Caballero wearing the Portable Life Support System in profile: the pack on his back, the full-face mask on, and the tube running between them" width="240" height="272" loading="lazy" />
               </figure>
               <figure class="fab-item" style="--ar:0.8199; --col:2">
-                <img src="assets/img-26c7ebbe4436.jpg" alt="The Portable Life Support System worn facing the camera: the full-face mask on, the pack straps over the shoulders, and the tubes running down to the pack" width="223" height="272" loading="lazy" />
+                <img src="assets/img-26c7ebbe4436.jpg" alt="Actor Elder Caballero wearing the Portable Life Support System, facing the camera: the full-face mask on, the pack straps over his shoulders, and the tubes running down to the pack" width="223" height="272" loading="lazy" />
               </figure>
               <figure class="fab-item" style="--ar:0.864; --col:3">
-                <img src="assets/img-978acf550c5c.jpg" alt="The Portable Life Support System worn, seen from behind: the pack on the back with its circular panel and black tube, the mask in profile" width="235" height="272" loading="lazy" />
+                <img src="assets/img-978acf550c5c.jpg" alt="Actor Elder Caballero wearing the Portable Life Support System, seen from behind: the pack on his back with its circular panel and black tube, the mask in profile" width="235" height="272" loading="lazy" />
               </figure>
             </div>
             <div class="fab-row-group" style="--cols:0.7469fr 0.7469fr">
               <figure class="fab-item" style="--ar:0.7469; --col:1">
-                <img src="assets/img-7f873a92b74f.jpg" alt="The actor in the costume being fitted on set: he stands in the quilted vest and strapped leg panels while a man kneeling beside him adjusts a leg panel, and another man watches from a couch" width="1195" height="1600" loading="lazy" />
+                <img src="assets/img-7f873a92b74f.jpg" alt="Actor Elder Caballero in the costume being fitted on set: he stands in the quilted vest and strapped leg panels while a man kneeling beside him adjusts a leg panel, and another man watches from a couch" width="1195" height="1600" loading="lazy" />
               </figure>
-              <p class="fab-caption" style="--col:1; --span:1">In this photo I'm making adjustments to the actor's costume, which I designed and made.</p>
+              <p class="fab-caption" style="--col:1; --span:1">In this photo I'm making adjustments to the actor's costume, which I designed and made. (Actor: Elder Caballero.)</p>
               <figure class="fab-item" style="--ar:0.7469; --col:2">
-                <img src="assets/img-d0bc1e4636ef.jpg" alt="The actor wearing the full costume alone on the blue backdrop: full-face mask on, quilted vest, hip pouch, and strapped leg panels, the backdrop walls dotted with tracking markers" width="1195" height="1600" loading="lazy" />
+                <img src="assets/img-d0bc1e4636ef.jpg" alt="Actor Elder Caballero wearing the full costume alone on the blue backdrop: full-face mask on, quilted vest, hip pouch, and strapped leg panels, the backdrop walls dotted with tracking markers" width="1195" height="1600" loading="lazy" />
               </figure>
             </div>
             <div class="fab-row-group" style="--cols:1.3389fr 0.6663fr">
               <figure class="fab-item" style="--ar:1.3389; --col:1">
-                <img src="assets/img-7bbce526d6d3.jpg" alt="The actor in the full costume on the blue backdrop during the shoot, crew around him with lights, a reflector, and an iPad slate" width="1600" height="1195" loading="lazy" />
+                <img src="assets/img-7bbce526d6d3.jpg" alt="Actor Elder Caballero in the full costume on the blue backdrop during the shoot, crew around him with lights, a reflector, and an iPad slate" width="1600" height="1195" loading="lazy" />
               </figure>
               <figure class="fab-item" style="--ar:0.6663; --col:2">
-                <img src="assets/img-ed127ad0318e.jpg" alt="The actor on the blue backdrop holding the mask in one hand, one foot up on a wooden crate, the strapped leg panels and the barcode-like tracking marks on his sleeve and hip pouch clearly visible" width="1066" height="1600" loading="lazy" />
+                <img src="assets/img-ed127ad0318e.jpg" alt="Actor Elder Caballero on the blue backdrop holding the mask in one hand, one foot up on a wooden crate, the strapped leg panels and the barcode-like tracking marks on his sleeve and hip pouch clearly visible" width="1066" height="1600" loading="lazy" />
               </figure>
             </div>
             <div class="fab-row-group" style="--cols:0.7469fr 1.3389fr">
               <figure class="fab-item" style="--ar:0.7469; --col:1">
-                <img src="assets/img-1cdcc244f7cc.jpg" alt="The actor on the blue backdrop holding the mask at his side, the Portable Life Support System tube running from the pack on his back down his arm to the mask" width="1195" height="1600" loading="lazy" />
+                <img src="assets/img-1cdcc244f7cc.jpg" alt="Actor Elder Caballero on the blue backdrop holding the mask at his side, the Portable Life Support System tube running from the pack on his back down his arm to the mask" width="1195" height="1600" loading="lazy" />
               </figure>
               <figure class="fab-item" style="--ar:1.3389; --col:2">
-                <img src="assets/img-73c51aeaf7b4.jpg" alt="The actor from behind at the blue table, the Portable Life Support System frame on his back and the mask on the table, facing the crew and the camera on its tripod" width="1600" height="1195" loading="lazy" />
+                <img src="assets/img-73c51aeaf7b4.jpg" alt="Actor Elder Caballero from behind at the blue table, the Portable Life Support System frame on his back and the mask on the table, facing the crew and the camera on its tripod" width="1600" height="1195" loading="lazy" />
               </figure>
             </div>
             <h4 class="fab-subhead">Coffee Shop</h4>
