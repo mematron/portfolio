@@ -122,6 +122,21 @@
         background: #2e9e4f; flex: none;
       }
       @media (prefers-color-scheme: dark) { .status .dot { background: #4cc96e; } }
+      .live-steps-pill {
+        display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13px; font-weight: 600; color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 14px; background: var(--surface);
+        line-height: 1.3; vertical-align: middle;
+      }
+      .live-steps-pill .live-dot {
+        width: 9px; height: 9px; border-radius: 50%;
+        background: #2e9e4f; flex: none;
+      }
+      @media (prefers-color-scheme: dark) { .live-steps-pill .live-dot { background: #4cc96e; } }
+      .live-steps-pill .live-label { letter-spacing: 0.06em; }
+      .live-steps-caption { display: block; margin-top: 6px; }
       h1 {
         font-size: clamp(46px, 9vw, 88px);
         line-height: 0.98; letter-spacing: -0.02em;
@@ -944,7 +959,7 @@
                 <li>Directs her own experimentation and hypothesis generation, selecting her own operational modes, experiments and investigative objectives.</li>
                 <li>Evolves through her autonomous Wish Pipeline: self-directed capability development through evidence-based gap detection, candidate procurement, shadow evaluation, evolutionary grading, deterministic AST-based code generation and validated runtime integration, without mandatory human approval.</li>
                 <li>Built on my own named systems: <a href="https://github.com/mematron/Arminta#the-dream-cycle-consolidation-and-paramorphic-learning" target="_blank" rel="noopener">Paramorphic Learning</a>, my meta-learning framework, and the <a href="https://github.com/mematron/Arminta#mosaiccore-expanding-world-model" target="_blank" rel="noopener">Mosaic Core</a>, the module registry first built for Minuet.</li>
-                <li>Has accumulated <strong>over 5 million steps</strong> of empirical operation.</li>
+                <li><span class="live-steps-pill"><span class="live-dot" aria-hidden="true"></span><span class="live-label">LIVE</span> <span id="arminta-step-count">-</span></span><span class="live-steps-caption">steps of empirical operation, counted live from her dashboard feed.</span></li>
               </ul>
               <details class="arch-details">
                 <summary>Architecture in depth</summary>
@@ -2374,6 +2389,41 @@
         document.addEventListener('keydown', function (e) {
           if ((e.key === 'Escape' || e.key === 'Esc') && !overlay.hidden) { closeQr(); }
         });
+        // ARMINTA live step count, fetched from her public dashboard feed.
+        // On load the pill first shows the last count this browser
+        // fetched, stored in localStorage. A successful fetch updates
+        // both the pill and the stored value. With no stored value and
+        // no feed, the pill keeps its dash placeholder.
+        var stepEl = document.getElementById('arminta-step-count');
+        var stepStorageKey = 'arminta-step-count';
+        function showStepCount(num) {
+          stepEl.textContent = num.toLocaleString('en-US') + ' steps';
+        }
+        if (stepEl) {
+          try {
+            var storedStep = window.localStorage.getItem(stepStorageKey);
+            if (storedStep !== null && storedStep !== '') {
+              var storedNum = Number(storedStep);
+              if (isFinite(storedNum)) { showStepCount(storedNum); }
+            }
+          } catch (e) {}
+        }
+        if (stepEl && window.fetch) {
+          fetch('https://gist.githubusercontent.com/mematron/27ec34034b4aed5d2cdd7563738fe5be/raw/arminta_stats.json')
+            .then(function (r) {
+              if (!r.ok) { throw new Error('feed unavailable'); }
+              return r.json();
+            })
+            .then(function (data) {
+              var n = data ? data.step_count : null;
+              var num = typeof n === 'number' ? n : (typeof n === 'string' ? Number(n) : NaN);
+              if (isFinite(num)) {
+                showStepCount(num);
+                try { window.localStorage.setItem(stepStorageKey, String(num)); } catch (e) {}
+              }
+            })
+            .catch(function () {});
+        }
       })();
     </script>
   </body>
