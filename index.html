@@ -227,6 +227,39 @@
       @media (max-width: 760px) {
         .start-here-grid { grid-template-columns: 1fr; }
       }
+      /* Phones: the Start here row becomes a horizontal swipe strip,
+         one card tall. The strip bleeds to the screen edges (the wrap's
+         20px padding becomes the strip's own inset) so each card sits
+         at about 82% of the screen width with the next card peeking in,
+         and scroll-snap settles each card into place as you swipe. Each
+         card image sits in a fixed 160px frame: the tall composites
+         fill it with object-fit: cover and the card's overflow: hidden
+         clips the rest, so the image band, the label, and the card's
+         bottom edge all fit in one short card. The hero also gets
+         more air on phones: bigger gaps around the name, the role
+         line, and the strip itself. */
+      @media (max-width: 640px) {
+        h1 { margin-top: 26px; }
+        .role { margin-top: 18px; }
+        .start-here { margin: 44px 0 28px; }
+        .start-here-grid {
+          display: flex; flex-direction: row; gap: 14px;
+          overflow-x: auto; overflow-y: hidden;
+          scroll-snap-type: x mandatory; scroll-padding-left: 20px;
+          margin: 0 -20px; padding: 2px 20px 12px;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+        .start-here-grid::-webkit-scrollbar { display: none; }
+        .start-card {
+          flex: 0 0 82%;
+          scroll-snap-align: start;
+        }
+        .start-card img {
+          width: 100%; height: 160px; min-height: 0; flex: none;
+          aspect-ratio: auto; object-fit: cover; object-position: top center;
+        }
+      }
 
       /* Sections */
       section { padding: 40px 0 4px; }
@@ -877,6 +910,12 @@
         .game-strip { grid-template-columns: 1fr 1fr; }
         .hero { padding-top: 30px; }
         .contact { padding: 28px 22px 24px; }
+      }
+      /* Phones: extra air at the very top of the hero, so the status
+         pill sits comfortably below the contact bar. Placed after the
+         760px block above so it wins over its hero padding. */
+      @media (max-width: 640px) {
+        .hero { padding-top: 42px; }
       }
     </style>
   </head>
