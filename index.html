@@ -917,6 +917,13 @@
       @media (max-width: 640px) {
         .hero { padding-top: 42px; }
         .facts { grid-template-columns: 1fr; }
+        /* Button groups: even two-column grid instead of a ragged wrap.
+           A lone last button spans the full row. Desktop untouched. */
+        .toplinks { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+        .contact-row { display: grid; grid-template-columns: 1fr 1fr; }
+        .card-links:has(> :nth-child(2)) { display: grid; grid-template-columns: 1fr 1fr; }
+        .toplinks > :last-child:nth-child(odd),
+        .contact-row > :last-child:nth-child(odd) { grid-column: 1 / -1; }
       }
     </style>
   </head>
