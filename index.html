@@ -941,6 +941,16 @@
         .more-item { align-items: flex-start; }
         .more-item img { width: 96px; height: 72px; }
       }
+
+      /* Phone nav and button rows: even two-column grids (restored Dec 22, 2026;
+         the restructure's source had lost the Dec 19 rule) */
+      @media (max-width: 640px) {
+        .toplinks { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+        .contact-row { display: grid; grid-template-columns: 1fr 1fr; }
+        .card-links:has(> :nth-child(2)) { display: grid; grid-template-columns: 1fr 1fr; }
+        .toplinks > :last-child:nth-child(odd),
+        .contact-row > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+      }
     </style>
   </head>
   <body>
