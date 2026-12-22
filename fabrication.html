@@ -1,0 +1,1879 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Jason German, Creative Technologist in San Diego, CA. Builder of ARMINTA, an autonomous AI that learns 24/7, plus SUKOSHI, Integument on Steam, and BIOS of Being. Open to opportunities in Creative Technology, Applied AI, Autonomous Systems and R&amp;D." />
+    <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/8386880?v=4&amp;s=64" />
+    <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/8386880?v=4&amp;s=180" />
+    <title>Fabrication and builds, Jason German</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fbfaf7;
+        --surface: #ffffff;
+        --surface-2: #f1ede4;
+        --ink: #171310;
+        --ink-2: #4d463c;
+        --ink-3: #7a7264;
+        --line: #ddd5c6;
+        --accent: #bc4c08;
+        --accent-ink: #ffffff;
+        --accent-soft: #fbeadd;
+        --chip: #f1ede4;
+        --focus: #bc4c08;
+        --apple-border: #486581;
+        --apple-bg: #edf1f3;
+        --builds-border: #5f7248;
+        --builds-bg: #edf0e3;
+        --bios-border: #73507a;
+        --bios-bg: #f0eaf2;
+        --closing-border: #40655f;
+        --closing-bg: #eaf0ed;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141110;
+          --surface: #1e1a17;
+          --surface-2: #26211d;
+          --ink: #f4efe6;
+          --ink-2: #cfc6b6;
+          --ink-3: #9d9484;
+          --line: #3a332c;
+          --accent: #f08a3c;
+          --accent-ink: #1c130a;
+          --accent-soft: #332216;
+          --chip: #26211d;
+          --focus: #f08a3c;
+          --apple-border: #7d9db5;
+          --apple-bg: #1b222a;
+          --builds-border: #9db38a;
+          --builds-bg: #1e241a;
+          --bios-border: #b294c0;
+          --bios-bg: #221a28;
+          --closing-border: #7ba79d;
+          --closing-bg: #17211e;
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); }
+      a:focus-visible, button:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+      /* Top contact bar */
+      .topbar {
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .topbar-in {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px;
+        padding-top: 10px; padding-bottom: 10px;
+      }
+      .topbar .who {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+        color: var(--ink); margin-right: auto;
+      }
+      .topbar .who span { color: var(--ink-3); font-weight: 400; }
+      .toplinks { display: flex; flex-wrap: wrap; gap: 6px; }
+      .toplinks a, .toplinks button {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 36px; padding: 6px 14px;
+        font-size: 14px; font-weight: 700; line-height: 1.2;
+        color: var(--accent-ink); text-decoration: none;
+        background: var(--accent);
+        border: 1px solid transparent; border-radius: 999px;
+        cursor: pointer; font-family: inherit;
+      }
+      .toplinks a:hover, .toplinks button:hover {
+        color: var(--accent-ink); filter: brightness(1.09);
+      }
+
+      /* Hero */
+      .hero { padding: 44px 0 8px; }
+      .status {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13px; font-weight: 500; color: var(--ink-2);
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 14px; background: var(--surface);
+      }
+      .status .dot {
+        width: 9px; height: 9px; border-radius: 50%;
+        background: #2e9e4f; flex: none;
+      }
+      @media (prefers-color-scheme: dark) { .status .dot { background: #4cc96e; } }
+      .live-steps-pill {
+        display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13px; font-weight: 600; color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 14px; background: var(--surface);
+        line-height: 1.3; vertical-align: middle;
+      }
+      .live-steps-pill .live-dot {
+        width: 9px; height: 9px; border-radius: 50%;
+        background: #2e9e4f; flex: none;
+      }
+      @media (prefers-color-scheme: dark) { .live-steps-pill .live-dot { background: #4cc96e; } }
+      .live-steps-pill .live-label { letter-spacing: 0.06em; }
+      .live-steps-caption { display: block; margin-top: 6px; }
+      h1 {
+        font-size: clamp(46px, 9vw, 88px);
+        line-height: 0.98; letter-spacing: -0.02em;
+        font-weight: 900; margin: 20px 0 0;
+      }
+      .role {
+        font-size: clamp(21px, 3.6vw, 30px);
+        line-height: 1.25; font-weight: 700; margin: 14px 0 0;
+        max-width: 22em;
+      }
+      .role em { font-style: normal; color: var(--accent); }
+      .title-line {
+        font-size: clamp(15.5px, 2vw, 17.5px);
+        line-height: 1.45; font-weight: 500; margin: 10px 0 0;
+        color: var(--ink-2); max-width: 38em;
+      }
+      .title-line em { font-style: normal; color: var(--accent); }
+      .pitch {
+        font-size: clamp(17px, 2.4vw, 20px);
+        color: var(--ink-2); margin: 14px 0 0; max-width: 38em;
+      }
+      .framing {
+        font-size: clamp(17px, 2.4vw, 20px);
+        color: var(--ink-2); margin: 14px 0 0; max-width: 38em;
+      }
+      .framing strong { color: var(--ink); font-weight: 700; }
+      .opportunities {
+        font-size: clamp(16px, 2.2vw, 18.5px); font-weight: 700;
+        color: var(--ink); margin: 16px 0 0; max-width: 44em; line-height: 1.4;
+      }
+      .tech-line { font-size: 14.5px; color: var(--ink-2); margin: 16px 0 0; line-height: 1.55; }
+      .tech-line strong { color: var(--ink); font-weight: 700; }
+      .facts {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 1px; background: var(--line);
+        border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+        margin: 30px 0 0;
+      }
+      .fact { background: var(--surface); padding: 14px 16px; }
+      .fact .k {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 11.5px; font-weight: 600; letter-spacing: 0.09em;
+        text-transform: uppercase; color: var(--ink-3); margin: 0 0 3px;
+      }
+      .fact .v { font-size: 16.5px; font-weight: 700; margin: 0; line-height: 1.3; }
+      .contact-row {
+        display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0;
+      }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 10px 20px;
+        font-size: 15.5px; font-weight: 700; text-decoration: none;
+        border-radius: 10px; border: 1px solid var(--accent);
+        background: var(--accent); color: var(--accent-ink);
+        cursor: pointer; font-family: inherit;
+      }
+      .btn:hover { color: var(--accent-ink); filter: brightness(1.07); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn.primary:hover { color: var(--accent-ink); filter: brightness(1.07); }
+      .btn svg { width: 17px; height: 17px; flex: none; }
+
+      /* Start here row: three linked picture cards under the headline,
+         in the page's card styling with the flat burnt orange label bar. */
+      .start-here { margin: 30px 0 0; }
+      .start-here h2 {
+        font-size: clamp(21px, 3vw, 26px); font-weight: 800;
+        letter-spacing: -0.015em; margin: 0 0 14px; line-height: 1.15;
+      }
+      .start-here-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+      }
+      .start-card {
+        display: flex; flex-direction: column;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 16px; overflow: hidden; text-decoration: none;
+      }
+      .start-card img {
+        width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;
+        background: #191512;
+      }
+@media (min-width: 761px) {
+  .start-card img { max-height: 280px; }
+  .start-here-grid .start-card:nth-child(1) img,
+  .start-here-grid .start-card:nth-child(3) img { object-position: top center; }
+}
+.start-here-grid .start-card:nth-child(2) img { object-position: left center; }
+      .start-card .start-label {
+        display: flex; align-items: center; justify-content: center;
+        min-height: 48px; padding: 10px 16px;
+        background: var(--accent); color: var(--accent-ink);
+        font-size: 16.5px; font-weight: 700; text-align: center; line-height: 1.25;
+      }
+      .start-card:hover .start-label { filter: brightness(1.07); }
+      @media (max-width: 760px) {
+        .start-here-grid { grid-template-columns: 1fr; }
+      }
+      /* Phones: the Start here row becomes a horizontal swipe strip,
+         one card tall. The strip bleeds to the screen edges (the wrap's
+         20px padding becomes the strip's own inset) so each card sits
+         at about 82% of the screen width with the next card peeking in,
+         and scroll-snap settles each card into place as you swipe. Each
+         card image sits in a fixed 160px frame: the tall composites
+         fill it with object-fit: cover and the card's overflow: hidden
+         clips the rest, so the image band, the label, and the card's
+         bottom edge all fit in one short card. The hero also gets
+         more air on phones: bigger gaps around the name, the role
+         line, and the strip itself. */
+      @media (max-width: 640px) {
+        h1 { margin-top: 26px; }
+        .role { margin-top: 18px; }
+        .start-here { margin: 44px 0 28px; }
+        .start-here-grid {
+          display: flex; flex-direction: row; gap: 14px;
+          overflow-x: auto; overflow-y: hidden;
+          scroll-snap-type: x mandatory; scroll-padding-left: 20px;
+          margin: 0 -20px; padding: 2px 20px 12px;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+        .start-here-grid::-webkit-scrollbar { display: none; }
+        .start-card {
+          flex: 0 0 82%;
+          scroll-snap-align: start;
+        }
+        .start-card img {
+          width: 100%; height: 160px; min-height: 0; flex: none;
+          aspect-ratio: auto; object-fit: cover; object-position: top center;
+        }
+      }
+
+      /* Sections */
+      section { padding: 40px 0 4px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin: 0 0 6px; }
+      h2 {
+        font-size: clamp(26px, 4.5vw, 36px); font-weight: 800;
+        letter-spacing: -0.015em; margin: 0; line-height: 1.15;
+      }
+      .sec-note { color: var(--ink-2); margin: 4px 0 0; max-width: 44em; }
+
+      /* Projects */
+      .projects {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+        margin-top: 22px;
+      }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 16px; overflow: hidden;
+        display: flex; flex-direction: column;
+      }
+      .card img {
+        width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;
+        background: #191512;
+      }
+      .card img.top { object-position: top center; }
+      .card img.full {
+        aspect-ratio: 1113 / 595; object-fit: contain; background: #10131a;
+      }
+      .card img.natural {
+        aspect-ratio: auto; height: auto; object-fit: contain; background: #10131a;
+      }
+      .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+      .card-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .card h3 { font-size: 23px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+      .card .kind {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px; font-weight: 600; color: var(--accent);
+        background: var(--accent-soft); border-radius: 999px; padding: 3px 10px;
+      }
+      .card .what { color: var(--ink-2); margin: 10px 0 0; }
+      .proof { list-style: none; margin: 14px 0 0; padding: 0; }
+      .proof li {
+        position: relative; padding: 3px 0 3px 22px; font-size: 15.5px;
+      }
+      .proof li::before {
+        content: ""; position: absolute; left: 2px; top: 12px;
+        width: 8px; height: 8px; border-radius: 2px; background: var(--accent);
+      }
+      .proof li strong { font-weight: 700; }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; }
+      .tag {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px; font-weight: 500; color: var(--ink-2);
+        background: var(--chip); border-radius: 6px; padding: 4px 9px;
+      }
+      .card-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 20px; }
+      .card-links .btn { min-height: 46px; padding: 8px 18px; font-size: 15px; }
+
+      /* Featured project (ARMINTA) */
+      .featured { margin-top: 22px; }
+      .featured-card {
+        display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+      }
+      .featured-card > img {
+        height: 100%; object-fit: contain; object-position: top center;
+        background: #10131a;
+      }
+      .featured-card .card-body { padding: 26px 28px 28px; }
+      .featured-card h3 { font-size: 27px; }
+
+      /* BIOS of Being: full-width horizontal card in the project grid */
+      .bios-card {
+        grid-column: 1 / -1;
+        display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+      }
+      .bios-card > img {
+        height: 100%; object-fit: contain; object-position: top center;
+        background: #10131a;
+      }
+      .bios-card .card-body { padding: 26px 28px 28px; }
+
+      /* BIOS of Being group: same banded treatment as the Fabrication
+         groups, in a muted plum that complements the sage green, steel
+         blue, and orange bands, so the terminal, its manual, and the
+         Sonification Cycle read as one family inside The work. The
+         group carries no heading; the three cards speak for themselves.
+         Inside, the same two-column grid as .projects, so each card
+         keeps its exact size and place. */
+      .bios-group {
+        grid-column: 1 / -1;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+        border: 2px solid var(--bios-border);
+        background: var(--bios-bg);
+        border-radius: 18px;
+        padding: 26px 22px 28px;
+      }
+      @media (max-width: 760px) {
+        .bios-group { grid-template-columns: 1fr; padding: 20px 14px 22px; border-radius: 14px; }
+      }
+      @media (min-width: 1024px) {
+        .bios-group { gap: 28px; padding: 34px 30px 36px; }
+      }
+
+      /* Expandable architecture detail inside the featured card */
+      .arch-details {
+        margin-top: 18px; border: 1px solid var(--line);
+        border-radius: 12px; background: var(--surface-2); overflow: hidden;
+      }
+      .arch-details summary {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 14px 18px; cursor: pointer; list-style: none;
+        font-size: 16px; font-weight: 700; color: var(--accent);
+      }
+      .arch-details summary::-webkit-details-marker { display: none; }
+      .arch-details summary::after {
+        content: ""; flex: none; width: 9px; height: 9px; margin-left: 4px;
+        border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+        transform: rotate(45deg) translate(-2px, -2px);
+        transition: transform 0.2s ease;
+      }
+      .arch-details[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+      .arch-details summary:hover { background: var(--accent-soft); }
+      .arch-details summary:focus-visible {
+        outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px;
+      }
+      .arch-details .proof { margin-top: 0; padding: 2px 18px 16px; }
+      @media (prefers-reduced-motion: reduce) {
+        .arch-details summary::after { transition: none; }
+      }
+
+      /* Fabrication plates: each image row is a grid whose columns are
+         proportional to the images' own aspect ratios (--cols, set per
+         row from the real dimensions), so the row packs edge to edge at
+         one shared height. Captions sit in the grid's second row, in the
+         same column as their own image (--col), so every caption is
+         physically under its own picture. A caption may span (--span)
+         across the empty columns after it, up to the next captioned
+         column or the row's end, so a long caption on a narrow image
+         runs wide instead of stacking. An image with no caption leaves
+         its caption cell empty. */
+      .fab-plate { margin-top: 30px; }
+      .fab-plate h3 { font-size: 20px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.01em; }
+      .fab-subhead {
+        font-size: 17px; font-weight: 800; letter-spacing: -0.01em;
+        color: var(--ink); margin: 14px 0 0;
+      }
+      .card .fab-item img { aspect-ratio: auto; object-fit: contain; }
+      .fab-grid { display: flex; flex-direction: column; gap: 10px; }
+      .fab-row-group {
+        display: grid; grid-template-columns: var(--cols);
+        column-gap: 4px; row-gap: 6px; align-items: start;
+      }
+      .fab-item { margin: 0; min-width: 0; grid-row: 1; grid-column: var(--col); }
+      .fab-item img {
+        width: 100%; height: auto; display: block;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface);
+      }
+      .fab-caption {
+        font-size: 13.5px; line-height: 1.45; color: var(--ink-3);
+        margin: 0; grid-row: 2; grid-column: var(--col) / span var(--span, 1);
+      }
+      .fab-credit {
+        font-size: 13.5px; line-height: 1.45; font-style: italic; font-weight: 600;
+        color: var(--ink-2); background: var(--accent-soft);
+        border: 1px solid var(--line); border-radius: 8px;
+        padding: 8px 12px; margin: 0;
+        grid-row: 2; grid-column: 1 / -1;
+      }
+      .fab-flex-line {
+        font-size: 17px; font-weight: 800; letter-spacing: -0.01em;
+        color: var(--ink); margin: 2px 0 0;
+        grid-row: 3; grid-column: 1 / -1;
+      }
+      @media (max-width: 760px) {
+        .fab-row-group .fab-flex-line { grid-column: 1; grid-row: auto; }
+      }
+      /* Technasis group: one project band inside Fabrication. A tinted,
+         accent-bordered container sets these plates apart from the rest
+         of the section so they read as a single body of work. */
+      .technasis-group {
+        margin-top: 38px;
+        border: 2px solid var(--accent);
+        background: var(--surface-2);
+        border-radius: 18px;
+        padding: 26px 22px 28px;
+      }
+      .technasis-group-head {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 16px;
+        margin-bottom: 4px;
+      }
+      .technasis-group-head h3 {
+        font-size: clamp(28px, 4vw, 34px);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: 0;
+        color: var(--ink);
+      }
+      .technasis-group-intro {
+        font-size: 16.5px;
+        line-height: 1.55;
+        color: var(--ink-2);
+        margin: 10px 0 0;
+        max-width: 46em;
+      }
+      .technasis-group .fab-plate {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 18px 20px;
+        margin-top: 20px;
+      }
+      .technasis-group .fab-plate:first-of-type {
+        margin-top: 18px;
+      }
+      /* Technasis lead piece: the renders strip and the comic's story,
+         sitting at the head of the group above the plates. */
+      .technasis-lead {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: minmax(0, 36%) 1fr;
+        gap: 22px;
+        align-items: start;
+      }
+      .technasis-lead img {
+        width: 100%; height: auto; display: block;
+        border: 1px solid var(--line); border-radius: 10px;
+        background: #10131a;
+      }
+      .technasis-lead-body p {
+        margin: 0; color: var(--ink-2);
+        font-size: 16.5px; line-height: 1.6;
+      }
+      .technasis-lead .card-links { margin-top: 18px; padding-top: 0; }
+      @media (max-width: 760px) {
+        .technasis-lead { grid-template-columns: 1fr; padding: 14px 12px 16px; }
+      }
+      @media (min-width: 1024px) {
+        .technasis-lead { padding: 22px; margin-top: 24px; }
+        .technasis-lead-body p { font-size: 17.5px; }
+      }
+      @media (max-width: 760px) {
+        .technasis-group { padding: 20px 14px 22px; border-radius: 14px; }
+        .technasis-group .fab-plate { padding: 14px 12px 16px; }
+      }
+      @media (min-width: 1024px) {
+        .technasis-group { padding: 34px 30px 36px; margin-top: 48px; }
+        .technasis-group .fab-plate { padding: 22px 22px 24px; margin-top: 24px; }
+        .technasis-group-intro { font-size: 17.5px; }
+      }
+      @media (max-width: 760px) {
+        .fab-row-group { grid-template-columns: 1fr; row-gap: 6px; }
+        .fab-row-group .fab-item,
+        .fab-row-group .fab-caption,
+        .fab-row-group .fab-credit { grid-column: 1; grid-row: auto; }
+      }
+
+      /* Apple Store group: same banded treatment as the Technasis group,
+         in a cooler steel tone that complements the Technasis orange, so
+         the retail design plates read as their own body of work. */
+      .apple-group {
+        margin-top: 38px;
+        border: 2px solid var(--apple-border);
+        background: var(--apple-bg);
+        border-radius: 18px;
+        padding: 26px 22px 28px;
+      }
+      .apple-group-head {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 16px;
+        margin-bottom: 4px;
+      }
+      .apple-group-head h3 {
+        font-size: clamp(28px, 4vw, 34px);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: 0;
+        color: var(--ink);
+      }
+      .apple-group-intro {
+        font-size: 16.5px;
+        line-height: 1.55;
+        color: var(--ink-2);
+        margin: 10px 0 0;
+        max-width: 46em;
+      }
+      .apple-group .fab-plate {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 18px 20px;
+        margin-top: 20px;
+      }
+      .apple-group .fab-plate:first-of-type {
+        margin-top: 18px;
+      }
+      @media (max-width: 760px) {
+        .apple-group { padding: 20px 14px 22px; border-radius: 14px; }
+        .apple-group .fab-plate { padding: 14px 12px 16px; }
+      }
+      @media (min-width: 1024px) {
+        .apple-group { padding: 34px 30px 36px; margin-top: 48px; }
+        .apple-group .fab-plate { padding: 22px 22px 24px; margin-top: 24px; }
+        .apple-group-intro { font-size: 17.5px; }
+      }
+
+      /* The Builds group: same banded treatment as the Technasis and
+         Apple groups, in a muted sage green that sits between the
+         Technasis orange and the Apple steel blue, so the hand-built
+         pieces read as their own body of work. */
+      .builds-group {
+        margin-top: 38px;
+        border: 2px solid var(--builds-border);
+        background: var(--builds-bg);
+        border-radius: 18px;
+        padding: 26px 22px 28px;
+      }
+      .builds-group-head {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 16px;
+        margin-bottom: 4px;
+      }
+      .builds-group-head h3 {
+        font-size: clamp(28px, 4vw, 34px);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: 0;
+        color: var(--ink);
+      }
+      .builds-group-intro {
+        font-size: 16.5px;
+        line-height: 1.55;
+        color: var(--ink-2);
+        margin: 10px 0 0;
+        max-width: 46em;
+      }
+      .builds-group .fab-plate {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 18px 20px;
+        margin-top: 20px;
+      }
+      .builds-group .fab-plate:first-of-type {
+        margin-top: 18px;
+      }
+      @media (max-width: 760px) {
+        .builds-group { padding: 20px 14px 22px; border-radius: 14px; }
+        .builds-group .fab-plate { padding: 14px 12px 16px; }
+      }
+      @media (min-width: 1024px) {
+        .builds-group { padding: 34px 30px 36px; margin-top: 48px; }
+        .builds-group .fab-plate { padding: 22px 22px 24px; margin-top: 24px; }
+        .builds-group-intro { font-size: 17.5px; }
+      }
+
+      /* Track record */
+      .record { margin-top: 20px; border-top: 1px solid var(--line); }
+      .job {
+        display: grid; grid-template-columns: 168px 1fr; gap: 6px 26px;
+        padding: 18px 0; border-bottom: 1px solid var(--line);
+      }
+      .job .when {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13.5px; font-weight: 600; color: var(--ink-3); padding-top: 3px;
+      }
+      .job h3 { font-size: 18.5px; font-weight: 800; margin: 0; }
+      .job h3 .org { color: var(--accent); }
+      .job p { color: var(--ink-2); margin: 5px 0 0; max-width: 46em; }
+      .job p strong { color: var(--ink); }
+      .job-work { margin: 14px 0 0; max-width: 46em; }
+      .job-work-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+        align-items: start;
+      }
+      .job-work-grid img {
+        width: 100%; height: auto; display: block;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface);
+      }
+      .job-work > img {
+        width: 100%; height: auto; display: block;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface);
+      }
+      .job-caption {
+        font-size: 13.5px; line-height: 1.45; color: var(--ink-3);
+        margin: 10px 0 0;
+      }
+      .pet-strip {
+        display: flex; flex-wrap: wrap; gap: 12px 16px;
+        margin: 16px 0 0; align-items: flex-end;
+      }
+      .pet-strip .pet { text-align: center; }
+      .pet-strip img {
+        height: 148px; width: auto; display: block;
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--surface);
+      }
+      .pet-strip .pet span {
+        display: block; margin-top: 6px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 11.5px; font-weight: 600; color: var(--ink-3);
+      }
+      .game-strip {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      }
+      .game-strip .game-frame { text-align: center; }
+      .game-strip img {
+        width: 100%; height: auto; display: block;
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--surface);
+      }
+      .game-strip .game-frame span {
+        display: block; margin-top: 6px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 11.5px; font-weight: 600; color: var(--ink-3);
+      }
+      .phone-strip {
+        display: flex; flex-wrap: wrap; gap: 12px 14px;
+        margin: 16px 0 0; align-items: flex-start;
+      }
+      .phone-strip .phone { text-align: center; }
+      .phone-strip img {
+        height: 240px; width: auto; display: block;
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--surface);
+      }
+      .phone-strip .phone span {
+        display: block; margin-top: 6px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 11.5px; font-weight: 600; color: var(--ink-3);
+      }
+      .job-work.slim { max-width: 32em; }
+      .icon-row {
+        display: flex; gap: 16px; align-items: flex-start;
+        margin: 20px 0 0; max-width: 46em;
+      }
+      .icon-row .proj-icon {
+        width: 60px; height: 60px; flex: none; display: block;
+        border: 1px solid var(--line); border-radius: 14px;
+        background: var(--surface);
+      }
+      .icon-row p { margin: 0; }
+
+      /* Skills */
+      .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 20px; }
+      .skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 20px; }
+      .skill-group h3 {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12.5px; font-weight: 600; letter-spacing: 0.09em;
+        text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+      .chip {
+        font-size: 15px; font-weight: 600; color: var(--ink);
+        background: var(--chip); border-radius: 8px; padding: 7px 12px;
+      }
+
+      /* Education */
+      .edu {
+        margin-top: 20px; background: var(--surface);
+        border: 1px solid var(--line); border-radius: 14px; padding: 22px;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 8px 30px;
+      }
+      .edu h3 { font-size: 19px; font-weight: 800; margin: 0; }
+      .edu p { color: var(--ink-2); margin: 5px 0 0; }
+      .edu p strong { color: var(--ink); }
+
+      /* Closing group: Elsewhere and Talk to me in one banded group,
+         the same treatment as the BIOS and Fabrication groups, in a
+         muted deep teal that complements the plum, sage, steel blue,
+         and orange bands. The buttons inside use the page accent,
+         the same filled color as every other button on the page. */
+      .closing-group {
+        margin-top: 44px;
+        border: 2px solid var(--closing-border);
+        background: var(--closing-bg);
+        border-radius: 18px;
+        padding: 26px 22px 28px;
+      }
+      .closing-group section { padding-top: 0; }
+      .closing-group .contact {
+        margin-top: 26px;
+        background: #c8c8c8;
+        color: #211e1a;
+      }
+      .closing-group .contact h2 { color: #211e1a; }
+      .closing-group .contact p { color: #55524b; opacity: 1; }
+      .closing-group .contact-row > .btn {
+        background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+      }
+      .closing-group .contact-row > .btn:hover {
+        color: var(--accent-ink); border-color: var(--accent); filter: brightness(1.09);
+      }
+      @media (max-width: 760px) {
+        .closing-group { padding: 20px 14px 22px; border-radius: 14px; }
+      }
+      @media (min-width: 1024px) {
+        .closing-group { padding: 34px 30px 36px; margin-top: 60px; }
+        .closing-group .contact { margin-top: 30px; }
+      }
+
+      /* Bottom contact */
+      .contact {
+        margin: 44px 0 0; background: var(--ink); color: var(--bg);
+        border-radius: 18px; padding: 34px 30px 30px;
+      }
+      .contact h2 { color: var(--bg); }
+      .contact p { color: inherit; opacity: 0.82; margin: 8px 0 0; max-width: 40em; }
+      .contact .contact-row { margin-top: 22px; }
+      .contact .btn {
+        background: transparent; color: var(--bg);
+        border-color: rgba(128, 118, 100, 0.55);
+      }
+      .contact .btn:hover { border-color: var(--accent); color: var(--accent); }
+      .contact .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .contact .btn.primary:hover { color: var(--accent-ink); }
+      .email-line {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 15px; margin: 20px 0 0;
+      }
+      .email-line a { color: inherit; font-weight: 600; }
+      .copied { font-size: 13.5px; color: var(--accent); font-weight: 700; margin-left: 10px; }
+      footer { padding: 26px 0 40px; color: var(--ink-3); font-size: 14px; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: space-between; }
+
+      /* QR code overlay: opened by the QR code buttons, shows one large
+         code for this page on a white card so it stays scannable in
+         both color schemes. */
+      .qr-overlay {
+        position: fixed; inset: 0; z-index: 60;
+        background: rgba(16, 12, 9, 0.74);
+        display: flex; align-items: center; justify-content: center;
+        overflow-y: auto;
+        padding: 20px 20px max(20px, env(safe-area-inset-bottom, 0px));
+      }
+      .qr-overlay[hidden] { display: none; }
+      .qr-card {
+        position: relative; width: 100%; max-width: 430px;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 18px;
+        padding: 28px 28px 26px; text-align: center;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        animation: qr-in 0.18s ease-out;
+      }
+      @keyframes qr-in {
+        from { opacity: 0; transform: translateY(10px) scale(0.98); }
+        to { opacity: 1; transform: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .qr-card { animation: none; }
+      }
+      .qr-card h2 { font-size: 25px; line-height: 1.2; margin: 0 40px; }
+      .qr-sub { color: var(--ink-2); margin: 8px 0 0; font-size: 16px; }
+      .qr-frame {
+        background: #ffffff; border: 1px solid var(--line);
+        border-radius: 14px; padding: 14px;
+        margin: 20px auto 0; max-width: 348px;
+      }
+      .qr-frame img { display: block; width: 100%; height: auto; }
+      .qr-url {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 15px; font-weight: 600; margin: 16px 0 0;
+        overflow-wrap: anywhere;
+      }
+      .qr-close-x {
+        position: absolute; top: 10px; right: 10px;
+        width: 44px; height: 44px;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: none; border: none; border-radius: 10px;
+        color: var(--ink-2); cursor: pointer;
+      }
+      .qr-close-x:hover { color: var(--accent); background: var(--accent-soft); }
+      .qr-done { margin-top: 20px; width: 100%; }
+
+      /* Desktop presentation pass: wide screens only. Everything below
+         1024px keeps the existing design untouched; at desktop widths the
+         container widens so sections use the screen, the hero scales up,
+         and the fabrication rows grow taller with the extra width. The
+         justified packing and caption columns are unchanged. */
+      @media (min-width: 1024px) {
+        .wrap { max-width: 1360px; }
+        body { font-size: 18px; }
+        .topbar-in { padding-top: 14px; padding-bottom: 14px; }
+        .hero { padding: 64px 0 12px; }
+        h1 { font-size: 104px; }
+        .role { font-size: 34px; max-width: 24em; margin-top: 18px; }
+        .title-line { font-size: 19px; max-width: 52em; }
+        .pitch, .framing { font-size: 21px; max-width: 52em; }
+        .opportunities { font-size: 20px; max-width: 56em; }
+        .facts { margin-top: 36px; }
+        .fact { padding: 20px 22px; }
+        .fact .v { font-size: 18px; }
+        .contact-row { gap: 12px; }
+        .btn { min-height: 52px; padding: 12px 24px; font-size: 16px; }
+        section { padding: 56px 0 8px; }
+        h2 { font-size: 42px; }
+        .sec-note { font-size: 18px; max-width: 52em; }
+        .projects { grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+        .card-body { padding: 24px 26px 26px; }
+        .card h3 { font-size: 25px; }
+        .featured { margin-top: 28px; }
+        .featured-card .card-body, .bios-card .card-body { padding: 32px 34px 34px; }
+        .featured-card h3 { font-size: 30px; }
+        .fab-plate { margin-top: 42px; }
+        .fab-plate h3 { font-size: 23px; margin-bottom: 16px; }
+        .fab-subhead { font-size: 19px; }
+        .fab-grid { gap: 14px; }
+        .fab-row-group { column-gap: 8px; row-gap: 8px; }
+        .fab-caption { font-size: 14.5px; }
+        .job { grid-template-columns: 210px 1fr; gap: 8px 36px; padding: 24px 0; }
+        .job h3 { font-size: 20px; }
+        .skill-groups { gap: 28px; margin-top: 28px; }
+        .skill-group { padding: 22px 24px 24px; }
+        .edu { padding: 28px 30px; margin-top: 28px; }
+        .contact { padding: 44px 40px 38px; margin-top: 60px; }
+      }
+      @media (min-width: 1280px) {
+        .wrap { padding: 0 40px; }
+        h1 { font-size: 116px; }
+      }
+
+      @media (max-width: 900px) {
+        .featured-card { grid-template-columns: 1fr; }
+        .featured-card > img { height: auto; }
+        .featured-card .card-body { padding: 20px 22px 22px; }
+        .bios-card { grid-template-columns: 1fr; }
+        .bios-card > img { height: auto; }
+        .bios-card .card-body { padding: 20px 22px 22px; }
+      }
+      @media (max-width: 760px) {
+        .facts { grid-template-columns: 1fr 1fr; }
+        .projects { grid-template-columns: 1fr; }
+        .skill-groups { grid-template-columns: 1fr; }
+        .edu { grid-template-columns: 1fr; }
+        .job { grid-template-columns: 1fr; gap: 2px; padding: 16px 0; }
+        .job-work-grid { grid-template-columns: 1fr; }
+        .pet-strip img { height: 118px; }
+        .game-strip { grid-template-columns: 1fr 1fr; }
+        .hero { padding-top: 30px; }
+        .contact { padding: 28px 22px 24px; }
+      }
+      /* Phones: extra air at the very top of the hero, so the status
+         pill sits comfortably below the contact bar. Placed after the
+         760px block above so it wins over its hero padding. */
+      @media (max-width: 640px) {
+        .hero { padding-top: 42px; }
+        .facts { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="topbar">
+      <div class="wrap topbar-in">
+        <div class="who">JASON GERMAN <span>/ MEMATRON</span></div>
+        <nav class="toplinks" aria-label="Contact links">
+          <a class="resume" href="https://mematron.github.io/portfolio/jason-german-resume-v55.pdf" target="_blank" rel="noopener">Résumé</a>
+          <a href="https://www.linkedin.com/in/mematron" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/mematron" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.artstation.com/mematron" target="_blank" rel="noopener">ArtStation</a>
+          <a href="https://linktr.ee/mematron" target="_blank" rel="noopener">Linktree</a>
+          <button type="button" class="js-copy-email">Email</button>
+          <button type="button" class="js-show-qr">QR code</button>
+        </nav>
+      </div>
+    </div>
+
+    <main class="wrap">
+
+      <header class="hero">
+        <p class="role"><a href="index.html">Back to the portfolio</a></p>
+        <h1>Fabrication and builds</h1>
+      </header>
+
+      <section aria-labelledby="fabrication-h">
+        <p class="sec-note">Fabricator and maker. Thirty years of one-off, technically demanding pieces that have to work in the real world: props built by hand, stores pre-visualized before they opened, vehicles designed for games, all of it modeled, drawn, and rendered before it was built.</p>
+        <div class="builds-group" aria-labelledby="builds-group-h">
+          <div class="builds-group-head">
+            <h3 id="builds-group-h">The Builds</h3>
+            <p class="builds-group-intro">The pieces I built by hand: the suit, the rig, the sets, and the backpack. Found, fabricated, and purchased parts.</p>
+          </div>
+        <article class="fab-plate">
+          <h3>The Pressure Suit</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:0.7114fr 0.7368fr 0.67fr">
+              <figure class="fab-item" style="--ar:0.7114; --col:1">
+                <img src="assets/img-29432696f4c6.jpg" alt="Pressure suit, built by hand, 1993. That's me inside it." width="700" height="984" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:3">Pressure suit, built by hand, 1993. That's me inside it. The bulk of it is a real chemical protection suit, with found materials added and the rest fabricated by me.</p>
+              <figure class="fab-item" style="--ar:0.7368; --col:2">
+                <img src="assets/img-43a907cab67c.jpg" alt="The Pressure Suit" width="700" height="950" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.67; --col:3">
+                <img src="assets/img-b89992bc532c.jpg" alt="The Pressure Suit" width="670" height="1000" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="fab-plate" id="ascii-superuser">
+          <h3>ASCII: Superuser</h3>
+          <p style="font-size:16.5px;line-height:1.55;color:var(--ink-2);margin:0 0 16px;max-width:46em">ASCII: Superuser was a science fiction series shot in New York in 2011, part live action and part animation. I was its production designer, and I designed the overall look of the production.</p>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.3346fr 1.2353fr">
+              <figure class="fab-item" style="--ar:1.3346; --col:1">
+                <img src="assets/img-c7600dd549e8.jpg" alt="The Portable Life Support System laid out on a tile floor: the pack with its circular back panel and black tube, the full-face mask below it, and the clear dotted tube looped around both" width="363" height="272" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.2353; --col:2">
+                <img src="assets/img-964c856cdc7d.jpg" alt="The Portable Life Support System standing on a table: the pack seen from the back, with two spray cans still beside it behind the straps" width="336" height="272" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:2; --span:1">This photo was taken when I had just finished it, spray cans still beside it.</p>
+            </div>
+            <div class="fab-row-group" style="--cols:0.8824fr 0.8199fr 0.864fr">
+              <figure class="fab-item" style="--ar:0.8824; --col:1">
+                <img src="assets/img-99ac025c4724.jpg" alt="Actor Elder Caballero wearing the Portable Life Support System in profile: the pack on his back, the full-face mask on, and the tube running between them" width="240" height="272" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.8199; --col:2">
+                <img src="assets/img-26c7ebbe4436.jpg" alt="Actor Elder Caballero wearing the Portable Life Support System, facing the camera: the full-face mask on, the pack straps over his shoulders, and the tubes running down to the pack" width="223" height="272" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.864; --col:3">
+                <img src="assets/img-978acf550c5c.jpg" alt="Actor Elder Caballero wearing the Portable Life Support System, seen from behind: the pack on his back with its circular panel and black tube, the mask in profile" width="235" height="272" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:0.7469fr 0.7469fr">
+              <figure class="fab-item" style="--ar:0.7469; --col:1">
+                <img src="assets/img-7f873a92b74f.jpg" alt="Actor Elder Caballero in the costume being fitted on set: he stands in the quilted vest and strapped leg panels while a man kneeling beside him adjusts a leg panel, and another man watches from a couch" width="1195" height="1600" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">In this photo I'm making adjustments to the actor's costume, which I designed and made. (Actor: Elder Caballero.)</p>
+              <figure class="fab-item" style="--ar:0.7469; --col:2">
+                <img src="assets/img-d0bc1e4636ef.jpg" alt="Actor Elder Caballero wearing the full costume alone on the blue backdrop: full-face mask on, quilted vest, hip pouch, and strapped leg panels, the backdrop walls dotted with tracking markers" width="1195" height="1600" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.3389fr 0.6663fr">
+              <figure class="fab-item" style="--ar:1.3389; --col:1">
+                <img src="assets/img-7bbce526d6d3.jpg" alt="Actor Elder Caballero in the full costume on the blue backdrop during the shoot, crew around him with lights, a reflector, and an iPad slate" width="1600" height="1195" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.6663; --col:2">
+                <img src="assets/img-ed127ad0318e.jpg" alt="Actor Elder Caballero on the blue backdrop holding the mask in one hand, one foot up on a wooden crate, the strapped leg panels and the barcode-like tracking marks on his sleeve and hip pouch clearly visible" width="1066" height="1600" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:0.7469fr 1.3389fr">
+              <figure class="fab-item" style="--ar:0.7469; --col:1">
+                <img src="assets/img-1cdcc244f7cc.jpg" alt="Actor Elder Caballero on the blue backdrop holding the mask at his side, the Portable Life Support System tube running from the pack on his back down his arm to the mask" width="1195" height="1600" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.3389; --col:2">
+                <img src="assets/img-73c51aeaf7b4.jpg" alt="Actor Elder Caballero from behind at the blue table, the Portable Life Support System frame on his back and the mask on the table, facing the crew and the camera on its tripod" width="1600" height="1195" loading="lazy" />
+              </figure>
+            </div>
+            <h4 class="fab-subhead">Coffee Shop</h4>
+            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr 1.897fr">
+              <figure class="fab-item" style="--ar:0.7726; --col:1">
+                <img src="assets/img-16953d1f1008.jpg" alt="Model sheet for Jackie's Coffeehouse and Florist from ASCII: Superuser: an angled view of the whole coffee shop and the floor plan below it" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-b1b74d9c6fcf.jpg" alt="Model sheet for the coffee bar from ASCII: Superuser: the counter and seating from two angles" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.897; --col:3">
+                <img src="assets/img-cc346dfbd1f6.jpg" alt="Line drawing of the coffee shop counter from ASCII: Superuser, the espresso machines and back bar drawn in outline, with one small color render set into the sheet" width="700" height="369" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr 1.2939fr">
+              <figure class="fab-item" style="--ar:0.7726; --col:1">
+                <img src="assets/img-94e77ca0437d.jpg" alt="Model sheet for the coffee shop study area from ASCII: Superuser: the counter seating and the long study tables" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-fa34132859c5.jpg" alt="Model sheet for the flower shop and its 3D bioprinters from ASCII: Superuser, the flower shop connected to the coffee shop" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.2939; --col:3">
+                <img src="assets/img-e299f22a17fd.jpg" alt="Model sheet of the coffee shop booths from ASCII: Superuser" width="700" height="541" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.7766fr 2.0528fr">
+              <figure class="fab-item" style="--ar:1.7766; --col:1">
+                <img src="assets/img-9a2da1a9103f.jpg" alt="The coffee shop dining hall from ASCII: Superuser, rendered dark, rows of chairs and tables" width="700" height="394" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:2.0528; --col:2">
+                <img src="assets/img-1577b8c1ce01.jpg" alt="Line drawing of the coffee shop dining area from ASCII: Superuser, the chairs and tables in outline" width="700" height="341" loading="lazy" />
+              </figure>
+            </div>
+            <h4 class="fab-subhead">Tech Conveyor Concepts</h4>
+            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr 0.7726fr">
+              <figure class="fab-item" style="--ar:0.7726; --col:1">
+                <img src="assets/img-bffe574108a0.jpg" alt="Model sheet for the tech conveyor from ASCII: Superuser: the circular conveyor platform from above, below, and the side" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-d2248eb2a201.jpg" alt="Model sheet for the tech conveyor's maglev pods from ASCII: Superuser: close-ups of the pods and the conveyor from above and below" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:3">
+                <img src="assets/img-99c6bc9cfe88.jpg" alt="Model sheet for the Network Operations Center from ASCII: Superuser: transparent views of the control room and a figure at its consoles" width="700" height="906" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:0.7045fr 0.5701fr 1.0989fr">
+              <figure class="fab-item" style="--ar:0.7045; --col:1">
+                <img src="assets/img-0ed5ffc48ff0.jpg" alt="Side view of a computer console from ASCII: Superuser, drawn in outline" width="527" height="748" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.5701; --col:2">
+                <img src="assets/img-6594a33ea66d.jpg" alt="Front view of a computer console from ASCII: Superuser, drawn in outline" width="427" height="749" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.0989; --col:3">
+                <img src="assets/img-c28d40770ca8.jpg" alt="Angled view of a computer console from ASCII: Superuser, drawn in outline" width="700" height="637" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.3861fr 1.0249fr">
+              <figure class="fab-item" style="--ar:1.3861; --col:1">
+                <img src="assets/img-214714a0c264.jpg" alt="Front view of a console unit from ASCII: Superuser, drawn in outline" width="700" height="505" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.0249; --col:2">
+                <img src="assets/img-15354c66a7ba.jpg" alt="A computer console from ASCII: Superuser shown open, drawn in outline" width="700" height="683" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.5fr 1.7766fr">
+              <figure class="fab-item" style="--ar:1.5; --col:1">
+                <img src="assets/img-82373445acf5.jpg" alt="The computer room doors from ASCII: Superuser, a render of the set's entry doors" width="3072" height="2048" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.7766; --col:2">
+                <img src="assets/img-4a85b141881d.jpg" alt="Render of a corridor from ASCII: Superuser, with the Portable Life Support System pack in it" width="700" height="394" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:2.3102fr 2.0772fr">
+              <figure class="fab-item" style="--ar:2.3102; --col:1">
+                <img src="assets/img-88329f72588a.jpg" alt="The corridor from ASCII: Superuser rendered in blue" width="700" height="303" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:2.0772; --col:2">
+                <img src="assets/img-2c7989e80ec2.jpg" alt="The vaulted corridor from ASCII: Superuser, a render looking down its arched length" width="700" height="337" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:2.0833fr 1.7766fr">
+              <figure class="fab-item" style="--ar:2.0833; --col:1">
+                <img src="assets/img-77e5ecc8e729.jpg" alt="The server room from ASCII: Superuser as an untextured clay render" width="700" height="336" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.7766; --col:2">
+                <img src="assets/img-336a95cde64d.jpg" alt="The quantum computer console from ASCII: Superuser, a workbench close-up from the corridor set" width="700" height="394" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.2939fr 0.438fr 1.2963fr">
+              <figure class="fab-item" style="--ar:1.2939; --col:1">
+                <img src="assets/img-cf5c1a859fa4.jpg" alt="Model sheet of the server room from ASCII: Superuser" width="700" height="541" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.438; --col:2">
+                <img src="assets/img-909ad94f32e1.jpg" alt="Story and design board for the set entryway from ASCII: Superuser" width="438" height="1000" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.2963; --col:3">
+                <img src="assets/img-f278e3f63614.jpg" alt="The ceiling unit from ASCII: Superuser, the server components with the ceiling lifted off the rack" width="700" height="540" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.2963fr 1.2963fr 1.7766fr">
+              <figure class="fab-item" style="--ar:1.2963; --col:1">
+                <img src="assets/img-bf32f41f1a3f.jpg" alt="Model sheet of a computer console from ASCII: Superuser, with the ASCII: Superuser banner on it" width="700" height="540" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.2963; --col:2">
+                <img src="assets/img-3b409614b89a.jpg" alt="A group of computer consoles from ASCII: Superuser on one model sheet" width="700" height="540" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.7766; --col:3">
+                <img src="assets/img-b1cc6128ae5f.jpg" alt="The console group from ASCII: Superuser rendered in green, the same consoles as the model sheet beside it" width="700" height="394" loading="lazy" />
+              </figure>
+            </div>
+            <h4 class="fab-subhead">The Apartment</h4>
+            <div class="fab-row-group" style="--cols:1.5fr 1.5fr">
+              <figure class="fab-item" style="--ar:1.5; --col:1">
+                <img src="assets/img-be56a97dd892.jpg" alt="The apartment set from ASCII: Superuser seen from above, a floor plan view of the rooms" width="1620" height="1080" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.5; --col:2">
+                <img src="assets/img-fe3f9fbc1f1b.jpg" alt="The apartment set from ASCII: Superuser at eye level" width="1620" height="1080" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:2.0231fr 0.7726fr">
+              <figure class="fab-item" style="--ar:2.0231; --col:1">
+                <img src="assets/img-6fe884baec7c.jpg" alt="The apartment bedroom from ASCII: Superuser in color, the bed lit in the room" width="700" height="346" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-36d179eed45e.jpg" alt="Model sheet of a tablet device from ASCII: Superuser" width="700" height="906" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr 0.7726fr">
+              <figure class="fab-item" style="--ar:0.7726; --col:1">
+                <img src="assets/img-925e8d0d393a.jpg" alt="Model sheet for the Quantum Computer Cluster Access Node from ASCII: Superuser: the access node from the front, side, and top" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-901e752e73de.jpg" alt="Model sheet for the Quantum Server Cluster Service Conduit from ASCII: Superuser: the equipment inside the conduit" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:3">
+                <img src="assets/img-97ab645c2fd9.jpg" alt="Wireframe views down the quantum server cluster conduit from ASCII: Superuser, the tunnel from two angles" width="700" height="906" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:2.0833fr">
+              <figure class="fab-item" style="--ar:2.0833; --col:1">
+                <img src="assets/img-8b067c2aba99.jpg" alt="The quantum server cluster conduit from ASCII: Superuser rendered, light coming through the tunnel walls" width="700" height="336" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr 0.7726fr">
+              <figure class="fab-item" style="--ar:0.7726; --col:1">
+                <img src="assets/img-2c89cbb678e8.jpg" alt="Model sheet for the hydrodynamic weapon from ASCII: Superuser: side views and transparent close-ups of the mechanism" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-0aa4d9d19fa7.jpg" alt="The bladed end of the hydrodynamic weapon from ASCII: Superuser, seen head-on and down the barrel" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:3">
+                <img src="assets/img-e0c1667b973b.jpg" alt="Model sheet for the Micromensa smart table from ASCII: Superuser: the table from the front, side, and top" width="700" height="906" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:0.7726fr 1.2478fr 1.5021fr">
+              <figure class="fab-item" style="--ar:0.7726; --col:1">
+                <img src="assets/img-7d91a5bad1b1.jpg" alt="The Micromensa smart table from ASCII: Superuser at an angle, its screen and equipment on the glass top" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.2478; --col:2">
+                <img src="assets/img-400881ed7c13.jpg" alt="The Micromensa smart table from ASCII: Superuser rendered, with smaller front and side views beside it" width="700" height="561" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.5021; --col:3">
+                <img src="assets/img-6924959bd268.jpg" alt="A workstation from ASCII: Superuser rendered light, the Saddleback computer" width="700" height="466" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.5021fr 1.2939fr">
+              <figure class="fab-item" style="--ar:1.5021; --col:1">
+                <img src="assets/img-005a548606e3.jpg" alt="A workstation from ASCII: Superuser rendered dark, the Saddleback computer" width="700" height="466" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.2939; --col:2">
+                <img src="assets/img-c40ff8bda1b0.jpg" alt="Model sheet of a processing building from ASCII: Superuser" width="700" height="541" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.2939fr 1.2939fr">
+              <figure class="fab-item" style="--ar:1.2939; --col:1">
+                <img src="assets/img-031a8f07f008.jpg" alt="Model sheet of a rotunda building from ASCII: Superuser" width="700" height="541" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.2939; --col:2">
+                <img src="assets/img-4e68751e6afd.jpg" alt="Model sheet of a stairwell from ASCII: Superuser" width="700" height="541" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="fab-plate">
+          <h3>Set Design, Star Trek: The Next Generation</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.4458fr 1.0057fr">
+              <figure class="fab-item" style="--ar:1.4458; --col:1">
+                <img src="assets/img-d378711e1043.jpg" alt="A physical prototype, made as a reference for the actual sets." width="1200" height="830" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:2">A physical prototype, made as a reference for the actual sets. The tech look came from a scrap metal yard, where the material was free because it was plastic: mostly scrap from the aerospace and medical industries, shapes most people were not used to looking at, which is why it worked as science fiction. I would kitbash it, paint it, and finish it with pinstriping tape. The fake rock in one of the set designs is aluminum foil, spray painted. It came out like what the show's own sets used, just slightly thicker, and I got there on my own, by observation, without asking anyone how it was done.</p>
+              <figure class="fab-item" style="--ar:1.0057; --col:2">
+                <img src="assets/img-11a34e1ff9bd.jpg" alt="Set Design, Star Trek: The Next Generation" width="700" height="696" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.9886fr 0.7361fr">
+              <figure class="fab-item" style="--ar:1.9886; --col:1">
+                <img src="assets/img-ae51368b11c1.jpg" alt="Set Design, Star Trek: The Next Generation" width="700" height="352" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7361; --col:2">
+                <img src="assets/img-20349655aeb8.jpg" alt="Set Design, Star Trek: The Next Generation" width="700" height="951" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="fab-plate">
+          <h3>Creature</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.5345fr 0.7726fr 1.0972fr">
+              <figure class="fab-item" style="--ar:1.5345; --col:1">
+                <img src="assets/img-bbcb6540d052.jpg" alt="Creature" width="1200" height="782" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-3b9ae1254650.jpg" alt="Creature" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.0972; --col:3">
+                <img src="assets/img-25f519bc9acf.jpg" alt="Creature" width="700" height="638" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="fab-plate">
+          <h3>The Backpack</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:0.75fr 0.25fr">
+              <figure class="fab-item" style="--ar:0.75; --col:1">
+                <img src="assets/img-e022a260a6b1.jpg" alt="The Backpack" width="900" height="1200" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:2.1347fr 2.2638fr">
+              <figure class="fab-item" style="--ar:2.1347; --col:1">
+                <img src="assets/img-74368c01748f.webp" alt="The center console in SketchUp, top view: this is the part I modeled and printed on a Bambu X1 Carbon in PLA. The rest of the pack I made by hand." width="2314" height="1084" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">The center console in SketchUp, top view: this is the part I modeled and printed on a Bambu X1 Carbon in PLA. The rest of the pack I made by hand.</p>
+              <figure class="fab-item" style="--ar:2.2638; --col:2">
+                <img src="assets/img-ac96108f71b0.webp" alt="The center console in SketchUp, angled view: this is the part I modeled and printed on a Bambu X1 Carbon in PLA. The rest of the pack I made by hand." width="2386" height="1054" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:2; --span:1">The center console in SketchUp, angled view: this is the part I modeled and printed on a Bambu X1 Carbon in PLA. The rest of the pack I made by hand.</p>
+            </div>
+          </div>
+        </article>
+        <article class="fab-plate">
+          <h3>The Backpack, Finished</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:0.75fr 0.75fr 0.5625fr 0.75fr">
+              <figure class="fab-item" style="--ar:0.75; --col:1">
+                <img src="assets/img-3cf44b099ce5.jpg" alt="The Backpack, Finished" width="900" height="1200" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.75; --col:2">
+                <img src="assets/img-e1baf0d668e7.jpg" alt="The Backpack, Finished" width="900" height="1200" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.5625; --col:3">
+                <img src="assets/img-c9c354d7ca59.jpg" alt="The Backpack, Finished" width="675" height="1200" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.75; --col:4">
+                <img src="assets/img-484acf51a3b4.jpg" alt="The Backpack, Finished" width="900" height="1200" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="fab-plate">
+          <h3>The Backpack, Details</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:0.75fr 0.75fr 0.75fr 0.75fr">
+              <figure class="fab-item" style="--ar:0.75; --col:1">
+                <img src="assets/img-db27689e34c8.jpg" alt="The Backpack, Details" width="900" height="1200" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.75; --col:2">
+                <img src="assets/img-0926a22ddc65.jpg" alt="The Backpack, Details" width="900" height="1200" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.75; --col:3">
+                <img src="assets/img-facc198e18cd.jpg" alt="The Backpack, Details" width="900" height="1200" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.75; --col:4">
+                <img src="assets/img-2c2cad2f8730.jpg" alt="The Backpack, Details" width="900" height="1200" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="fab-plate">
+          <h3>The Backpack, the Build</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:0.5625fr 0.5625fr 0.75fr 0.75fr 0.5625fr 0.5625fr">
+              <figure class="fab-item" style="--ar:0.5625; --col:1">
+                <img src="assets/img-68cea0d5fd10.jpg" alt="Drawn on craft paper, prototyped in cardboard. The cardboard stayed in the finished piece, covered in canvas and sealed with Mod Podge and wood glue, with 3D printed parts added." width="360" height="640" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:6">Drawn on craft paper, prototyped in cardboard. The cardboard stayed in the finished piece, covered in canvas and sealed with Mod Podge and wood glue, with 3D printed parts added.</p>
+              <figure class="fab-item" style="--ar:0.5625; --col:2">
+                <img src="assets/img-833407843166.jpg" alt="The Backpack, the Build" width="360" height="640" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.75; --col:3">
+                <img src="assets/img-d9e100d6368d.jpg" alt="The Backpack, the Build" width="900" height="1200" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.75; --col:4">
+                <img src="assets/img-5538a350bcb6.jpg" alt="The Backpack, the Build" width="900" height="1200" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.5625; --col:5">
+                <img src="assets/img-8734bb030bee.jpg" alt="The Backpack, the Build" width="360" height="640" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.5625; --col:6">
+                <img src="assets/img-985ebc1d60bb.jpg" alt="The Backpack, the Build" width="360" height="640" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.3333fr 0.75fr">
+              <figure class="fab-item" style="--ar:1.3333; --col:1">
+                <img src="assets/img-d260b5fb1669.jpg" alt="The Backpack, the Build" width="1200" height="900" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.75; --col:2">
+                <img src="assets/img-941c61347e09.jpg" alt="The Backpack, the Build" width="900" height="1200" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </article>
+        </div>
+        <div class="apple-group" aria-labelledby="apple-group-h">
+          <div class="apple-group-head">
+            <h3 id="apple-group-h">Apple Store, Retail Design</h3>
+            <p class="apple-group-intro">My Apple Store work: the Fifth Avenue store pre-visualized before it opened, the glass cube, and the store fixtures.</p>
+          </div>
+        <article class="fab-plate">
+          <h3>Apple Store Fifth Avenue, Pre-Visualization</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.9774fr 1.7766fr">
+              <figure class="fab-item" style="--ar:1.9774; --col:1">
+                <img src="assets/img-27f23e9047c0.jpg" alt="Full-store layout model, built in SketchUp to plan new product launches and events, 2007 to 2014." width="700" height="354" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">Full-store layout model, built in SketchUp to plan new product launches and events, 2007 to 2014.</p>
+              <figure class="fab-item" style="--ar:1.7766; --col:2">
+                <img src="assets/img-28505e6a5158.jpg" alt="Interior view from the same model series." width="700" height="394" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:2; --span:1">Interior view from the same model series.</p>
+            </div>
+            <div class="fab-row-group" style="--cols:2.0231fr 1.7778fr 1.2048fr">
+              <figure class="fab-item" style="--ar:2.0231; --col:1">
+                <img src="assets/img-d2ff983b4ae5.jpg" alt="Wide interior view of the store model, a row of laptops in the foreground." width="700" height="346" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.7778; --col:2">
+                <img src="assets/img-d6526067cd95.jpg" alt="Color interior render of the Apple Store Fifth Avenue." width="1200" height="675" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.2048; --col:3">
+                <img src="assets/img-812fa6018513.jpg" alt="Top-down render of a display table with laptops and stools." width="1200" height="996" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="fab-plate">
+          <h3>The Glass Cube</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.559fr 2.0231fr">
+              <figure class="fab-item" style="--ar:1.559; --col:1">
+                <img src="assets/img-d62de2da7391.jpg" alt="The entrance and the store below it, from the same pre-visualization work." width="700" height="449" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">The entrance and the store below it, from the same pre-visualization work.</p>
+              <figure class="fab-item" style="--ar:2.0231; --col:2">
+                <img src="assets/img-82a05bc7fc0c.jpg" alt="Sales floor view from the same model series." width="700" height="346" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:2; --span:1">Sales floor view from the same model series.</p>
+            </div>
+          </div>
+        </article>
+        <article class="fab-plate">
+          <h3>Store Fixtures (Red Zone Series, 2011)</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.2939fr 1.3035fr 1.2939fr">
+              <figure class="fab-item" style="--ar:1.2939; --col:1">
+                <img src="assets/img-25e0b82a1683.jpg" alt="Genius Bar." width="700" height="541" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">Genius Bar.</p>
+              <figure class="fab-item" style="--ar:1.3035; --col:2">
+                <img src="assets/img-c7abdb55facd.jpg" alt="Cash Wrap POS, modeled to the part." width="700" height="537" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:2; --span:1">Cash Wrap POS, modeled to the part.</p>
+              <figure class="fab-item" style="--ar:1.2939; --col:3">
+                <img src="assets/img-fd2aa5353a63.jpg" alt="Big Acrylic Wedge, iPhone display fixture." width="700" height="541" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:3; --span:1">Big Acrylic Wedge, iPhone display fixture.</p>
+            </div>
+            <div class="fab-row-group" style="--cols:1.3084fr 1.2939fr">
+              <figure class="fab-item" style="--ar:1.3084; --col:1">
+                <img src="assets/img-bf58cd030c71.jpg" alt="Bench." width="700" height="535" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">Bench.</p>
+              <figure class="fab-item" style="--ar:1.2939; --col:2">
+                <img src="assets/img-4abd1bfb4c6c.jpg" alt="Big Acrylic." width="700" height="541" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:2; --span:1">Big Acrylic.</p>
+            </div>
+            <div class="fab-row-group" style="--cols:1.2945fr 1.306fr 1.2939fr">
+              <figure class="fab-item" style="--ar:1.2945; --col:1">
+                <img src="assets/img-5d6cd5b1044d.jpg" alt="Workshop." width="1200" height="927" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:2">Workshop.</p>
+              <figure class="fab-item" style="--ar:1.306; --col:2">
+                <img src="assets/img-cacbfd8b72fe.jpg" alt="Workshop table with displays." width="700" height="536" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.2939; --col:3">
+                <img src="assets/img-b835847ae6d4.jpg" alt="Cash Wrap POS." width="700" height="541" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:3; --span:1">Cash Wrap POS.</p>
+            </div>
+          </div>
+        </article>
+        <article class="fab-plate">
+          <h3>MacBook Air (11-inch, Mid 2011)</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.5982fr 1.1905fr 0.63fr">
+              <figure class="fab-item" style="--ar:1.5982; --col:1">
+                <img src="assets/img-984f7124b4f9.jpg" alt="Modeled in SketchUp, rendered in KeyShot, on the same model MacBook Air." width="700" height="438" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">Modeled in SketchUp, rendered in KeyShot, on the same model MacBook Air.</p>
+              <figure class="fab-item" style="--ar:1.1905; --col:2">
+                <img src="assets/img-e0a7feb46669.jpg" alt="The line model underneath the render." width="700" height="588" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:2; --span:1">The line model underneath the render.</p>
+              <figure class="fab-item" style="--ar:0.63; --col:3">
+                <img src="assets/img-81845f087191.jpg" alt="Top view." width="630" height="1000" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:3; --span:1">Top view.</p>
+            </div>
+          </div>
+        </article>
+        </div>
+        <div class="technasis-group" aria-labelledby="technasis-group-h">
+          <div class="technasis-group-head">
+            <h3 id="technasis-group-h">Technasis</h3>
+            <p class="technasis-group-intro">One project. Every design in this group was made for Technasis, the world the comic ran in: the plane, the stations, the instruments. Different renders, same hardware.</p>
+          </div>
+          <div class="technasis-lead">
+            <img src="assets/img-02225fa7ff6c.jpg" alt="Renders from Technasis: the Solar Striker space plane in orbit, the Micro-Mensa desk covered in props and gear, the cockpit bay, and the cockpit interior." width="1160" height="2116" loading="lazy" />
+            <div class="technasis-lead-body">
+              <p>Technasis was the umbrella I put over designs I already had: the Solar Striker, a low orbit space plane, and the stations it serves, drawn in black and white halftone. Renders of the plane in orbit, its cockpit and avionics, and the Micro-Mensa desk. I also ran them as a comic on Webtoon, information graphics about science and technology.</p>
+              <div class="card-links">
+                <a class="btn primary" href="https://www.webtoons.com/en/canvas/technasis/list?title_no=23360" target="_blank" rel="noopener">Read on LINE Webtoons</a>
+                <a class="btn primary" href="https://www.behance.net/gallery/48067633/Solar-Striker-low-orbit-space-plane" target="_blank" rel="noopener">View on Behance</a>
+              </div>
+            </div>
+          </div>
+          <article class="fab-plate">
+          <h3>Space Plane, Solar Striker</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.81fr 0.7726fr 0.7726fr">
+              <figure class="fab-item" style="--ar:1.81; --col:1">
+                <img src="assets/img-a5502ec91bd6.jpg" alt="Space Plane, Solar Striker" width="1200" height="663" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-f7dcbe440bc1.jpg" alt="Space Plane, Solar Striker" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:3">
+                <img src="assets/img-c1cb2eabed6a.jpg" alt="Space Plane, Solar Striker" width="700" height="906" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.4037fr">
+              <figure class="fab-item" style="--ar:1.4037; --col:1">
+                <img src="assets/img-6e4df7fa4691.jpg" alt="Top-down view of the space plane held by the manipulator arms" width="1064" height="758" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">The manipulator arms are the same homage to Macross: arms like these grabbed the fighters and launched them. The idea was that the space plane gets serviced in space, and the arms are also what put it on the magnetic launcher it launches from.</p>
+            </div>
+          </div>
+        </article>
+          <article class="fab-plate">
+          <h3>Space Plane, Magnetic Launcher</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.8182fr 0.7726fr 0.7726fr">
+              <figure class="fab-item" style="--ar:1.8182; --col:1">
+                <img src="assets/img-003246496776.jpg" alt="Space Plane, Magnetic Launcher" width="1200" height="660" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-2103cda96ce7.jpg" alt="Space Plane, Magnetic Launcher" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:3">
+                <img src="assets/img-9b35b0f57d00.jpg" alt="Space Plane, Magnetic Launcher" width="700" height="906" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </article>
+          <article class="fab-plate">
+          <h3>Cockpit, Technasis: Solar Striker</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.2545fr 1.8868fr">
+              <figure class="fab-item" style="--ar:1.2545; --col:1">
+                <img src="assets/img-5e0503bccbf4.jpg" alt="Rendered cockpit, pre-visualization." width="700" height="558" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">Rendered cockpit, pre-visualization.</p>
+              <figure class="fab-item" style="--ar:1.8868; --col:2">
+                <img src="assets/img-f8a9067cc3f7.jpg" alt="The same cockpit, inked. Pilot at the controls." width="700" height="371" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:2; --span:1">The same cockpit, inked. Pilot at the controls.</p>
+            </div>
+          </div>
+        </article>
+          <article class="fab-plate">
+          <h3>Cockpit, Interiors</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.3245fr 1.6fr">
+              <figure class="fab-item" style="--ar:1.3245; --col:1">
+                <img src="assets/img-9e297293aeaa.jpg" alt="Cockpit, Interiors" width="1200" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.6; --col:2">
+                <img src="assets/img-bf632bc32c23.jpg" alt="Cockpit, Interiors" width="800" height="500" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.6fr">
+              <figure class="fab-item" style="--ar:1.6; --col:1">
+                <img src="assets/img-afac88c57a81.jpg" alt="Modeled in SketchUp, rendered in KeyShot and Photoshop. The pilot is me." width="800" height="500" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">Modeled in SketchUp, rendered in KeyShot and Photoshop. The pilot is me.</p>
+            </div>
+          </div>
+        </article>
+          <article class="fab-plate">
+          <h3>Micro-Mensa, Technasis</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.2474fr">
+              <figure class="fab-item" style="--ar:1.2474; --col:1">
+                <img src="assets/img-30033161e487.jpg" alt="A computer desk: the computer and the screen are built into the desk." width="1200" height="962" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">A computer desk: the computer and the screen are built into the desk.</p>
+            </div>
+          </div>
+        </article>
+          <article class="fab-plate">
+          <h3>Space Station, Interior and Structure</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.3289fr 0.7726fr">
+              <figure class="fab-item" style="--ar:1.3289; --col:1">
+                <img src="assets/img-17942d5c97bc.jpg" alt="Looking down the corridor." width="1200" height="903" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">Looking down the corridor.</p>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-f166253b3819.jpg" alt="Wireframe views: the structure underneath the renders." width="700" height="906" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:2; --span:1">Wireframe views: the structure underneath the renders.</p>
+            </div>
+          </div>
+        </article>
+          <article class="fab-plate">
+          <h3>Space Station</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.81fr 0.7726fr">
+              <figure class="fab-item" style="--ar:1.81; --col:1">
+                <img src="assets/img-8c802f8ad5b2.jpg" alt="Inked render." width="1200" height="663" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">Inked render.</p>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-0f8c6c865dd4.jpg" alt="Space Station Hoganbault, model sheet." width="700" height="906" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:2; --span:1">Space Station Hoganbault, model sheet.</p>
+            </div>
+            <div class="fab-row-group" style="--cols:1.6fr">
+              <figure class="fab-item" style="--ar:1.6; --col:1">
+                <img src="assets/img-e8b5a15988e1.jpg" alt="Brilliant Pebbles 2.0. The original was one shot: a small rocket that steered itself into its target and died on impact, built to fight in a sky where nuclear bombs were going off. My concept redesign is a railgun. It stays in orbit and fires inert slugs, electromagnetically, nothing exploding to propel them, so it can shoot more than once." width="1200" height="750" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">Brilliant Pebbles 2.0. The original was one shot: a small rocket that steered itself into its target and died on impact, built to fight in a sky where nuclear bombs were going off. My concept redesign is a railgun. It stays in orbit and fires inert slugs, electromagnetically, nothing exploding to propel them, so it can shoot more than once.</p>
+            </div>
+            <div class="fab-row-group" style="--cols:0.625fr">
+              <figure class="fab-item" style="--ar:0.625; --col:1">
+                <img src="assets/img-351bd406375a.jpg" alt="Jason German's Brilliant Pebbles 2.0 in space, a planet above it fading to black" width="625" height="1000" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.8575fr 1.9492fr">
+              <figure class="fab-item" style="--ar:1.8575; --col:1">
+                <img src="assets/img-c7b6f8467c8a.jpg" alt="Wireframe front view of the Brilliant Pebbles 2.0 battle satellite" width="1304" height="702" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.9492; --col:2">
+                <img src="assets/img-f4312bc18b6a.jpg" alt="Wireframe underside view of the Brilliant Pebbles 2.0 battle satellite" width="1304" height="669" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </article>
+          <article class="fab-plate">
+          <h3>Microscope with 3D Display</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr 0.7726fr">
+              <figure class="fab-item" style="--ar:0.7726; --col:1">
+                <img src="assets/img-068fad63d334.jpg" alt="Product design study in SketchUp: a microscope with a detachable 3D display, modeled in 2001." width="700" height="906" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">Product design study in SketchUp: a microscope with a detachable 3D display, modeled in 2001.</p>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-242040cff341.jpg" alt="Detail sheet: side elevation and top view." width="700" height="906" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:2; --span:2">Detail sheet: side elevation and top view.</p>
+              <figure class="fab-item" style="--ar:0.7726; --col:3">
+                <img src="assets/img-7b67e464560c.jpg" alt="Microscope with 3D Display" width="700" height="906" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </article>
+          <article class="fab-plate">
+          <h3>Monsterscope</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:0.7726fr 1.7766fr">
+              <figure class="fab-item" style="--ar:0.7726; --col:1">
+                <img src="assets/img-2da35202ce63.jpg" alt="The wireframe sheet, before the render." width="700" height="906" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">The wireframe sheet, before the render.</p>
+              <figure class="fab-item" style="--ar:1.7766; --col:2">
+                <img src="assets/img-660f0a24eedf.jpg" alt="The same model rendered, full view and close-up." width="700" height="394" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:2; --span:1">The same model rendered, full view and close-up.</p>
+            </div>
+            <div class="fab-row-group" style="--cols:1.7812fr">
+              <figure class="fab-item" style="--ar:1.7812; --col:1">
+                <img src="assets/img-7cde2ca7bd46.jpg" alt="Monsterscope" width="700" height="393" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </article>
+          <article class="fab-plate">
+          <h3>Microscope</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.7747fr">
+              <figure class="fab-item" style="--ar:1.7747; --col:1">
+                <img src="assets/img-7e6fbc6e0652.jpg" alt="Microscope" width="1024" height="577" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </article>
+          <article class="fab-plate">
+          <h3>Sonobuoys</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.7778fr">
+              <figure class="fab-item" style="--ar:1.7778; --col:1">
+                <img src="assets/img-e76675df2a56.jpg" alt="Casings for the sonobuoys the Navy uses, recreated in 3D, to use as cargo and as kit-bash parts. The originals started on the original Battlestar Galactica and crossed into Star Trek: The Next Generation with a production designer who had worked on both." width="1200" height="675" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">Casings for the sonobuoys the Navy uses, recreated in 3D, to use as cargo and as kit-bash parts. The originals started on the original Battlestar Galactica and crossed into Star Trek: The Next Generation with a production designer who had worked on both.</p>
+            </div>
+          </div>
+        </article>
+        </div>
+        <article class="fab-plate">
+          <h3>Canon Copier</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr 1.3333fr">
+              <figure class="fab-item" style="--ar:0.7726; --col:1">
+                <img src="assets/img-e29efac290d8.jpg" alt="Model sheet, shaded views and top view." width="700" height="906" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">Model sheet, shaded views and top view.</p>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-09b9ee4c6ccf.jpg" alt="The same machine as pure wireframe." width="700" height="906" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:2; --span:1">The same machine as pure wireframe.</p>
+              <figure class="fab-item" style="--ar:1.3333; --col:3">
+                <img src="assets/img-dd33324ea591.jpg" alt="The same model rendered." width="700" height="525" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:3; --span:1">The same model rendered.</p>
+            </div>
+            <p class="fab-caption">I modeled this one at Splat Ink, for their website, off a copier in the office. The whole office watched. I model the way other people sketch, fast.</p>
+          </div>
+        </article>
+        <article class="fab-plate">
+          <h3>Car Media Device</h3>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.7778fr">
+              <figure class="fab-item" style="--ar:1.7778; --col:1">
+                <img src="assets/img-0e5b39446fc5.jpg" alt="An in-car media player, micro SD, for music." width="1200" height="675" loading="lazy" />
+              </figure>
+              <p class="fab-caption" style="--col:1; --span:1">An in-car media player, micro SD, for music.</p>
+            </div>
+          </div>
+        </article>
+        <article class="fab-plate">
+          <h3>Japanese Classroom</h3>
+          <p>In my spare time in Japan I started modeling the components of my classroom. The media projector we used every day, down to the cooling fan inside; that one is unfinished. The school desk, the iconic one every Japanese kid sits at, I finished.</p>
+          <div class="fab-grid">
+            <div class="fab-row-group" style="--cols:1.1457fr 0.7726fr 0.7726fr">
+              <figure class="fab-item" style="--ar:1.1457; --col:1">
+                <img src="assets/img-df01f5a89457.jpg" alt="The media projector modeled in green, lid open, seen from below: the control panel, the vents, and the fold-out support" width="700" height="611" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-e8054932af74.jpg" alt="Model sheet of the media projector: shaded and transparent views of the wedge body, with the cooling fan visible behind its grill" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:3">
+                <img src="assets/img-b4bd9c56369d.jpg" alt="Transparent views of the media projector from the top, side, and bottom, the internal fan and vents showing through the shell" width="700" height="906" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.5453fr 1.5453fr">
+              <figure class="fab-item" style="--ar:1.5453; --col:1">
+                <img src="assets/img-d0df2502b665.jpg" alt="Close-up of the projector's underside: the ports and the control cluster" width="700" height="453" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.5453; --col:2">
+                <img src="assets/img-90d5d4acc8f4.jpg" alt="Close-up of the control ball, ringed by its buttons" width="700" height="453" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.5453fr 1.5453fr">
+              <figure class="fab-item" style="--ar:1.5453; --col:1">
+                <img src="assets/img-833623a85248.jpg" alt="The top control panel: a round pad ringed by four buttons" width="700" height="453" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.5453; --col:2">
+                <img src="assets/img-00bca45ba217.jpg" alt="Close-up of the vent slots and the recessed underside of the projector" width="700" height="453" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.5453fr 1.5453fr">
+              <figure class="fab-item" style="--ar:1.5453; --col:1">
+                <img src="assets/img-b3884b22c1ab.jpg" alt="Close-up of the latch and hinge detail on the projector body" width="700" height="453" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.5453; --col:2">
+                <img src="assets/img-9963e512fddd.jpg" alt="The cooling fan inside the projector, seen through its grill" width="700" height="453" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.5453fr 1.5453fr">
+              <figure class="fab-item" style="--ar:1.5453; --col:1">
+                <img src="assets/img-282690c81f04.jpg" alt="Extreme close-up of the projector's perforated grill, rows of round holes in the green body" width="700" height="453" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:1.0558fr 1.5556fr 0.7726fr">
+              <figure class="fab-item" style="--ar:1.0558; --col:1">
+                <img src="assets/img-9c71be7ed957.jpg" alt="The Japanese school desk, rendered: light wood top, the storage box underneath, and height-adjustable legs" width="700" height="663" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:1.5556; --col:2">
+                <img src="assets/img-dedd25d5a79a.jpg" alt="The same school desk as voxel art: orange top with a microscope and two flasks on it, its chair behind, on a teal ground" width="700" height="450" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:3">
+                <img src="assets/img-4ae6ec518ee8.jpg" alt="Model sheet of the Japanese school desk and its chair, drawn from every side" width="700" height="906" loading="lazy" />
+              </figure>
+            </div>
+            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr">
+              <figure class="fab-item" style="--ar:0.7726; --col:1">
+                <img src="assets/img-463da5b6022d.jpg" alt="Transparent close-ups from underneath the school desk, showing the fittings under the top" width="700" height="906" loading="lazy" />
+              </figure>
+              <figure class="fab-item" style="--ar:0.7726; --col:2">
+                <img src="assets/img-4835f81f9472.jpg" alt="The desk's height adjustment bolt, close up, and the numbered holes it locks into" width="700" height="906" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>Jason German, working as Mematron. San Diego, CA, open to remote work anywhere.</span>
+        <span>ARMINTA is running now: <a href="https://mematron.github.io/arminta-status/" target="_blank" rel="noopener">see it live</a>.</span>
+      </div>
+    </footer>
+
+    <div class="qr-overlay" id="qr-overlay" hidden>
+      <div class="qr-card" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+        <button class="qr-close-x js-close-qr" type="button" aria-label="Close QR code"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
+        <h2 id="qr-title">Scan to open this page</h2>
+        <p class="qr-sub">Point a phone camera at the code and this portfolio opens on that phone.</p>
+        <div class="qr-frame"><img src="assets/img-fc9b0dbe17f3.png" alt="QR code linking to this portfolio at mematron.github.io/portfolio" width="1480" height="1480" /></div>
+        <p class="qr-url">mematron.github.io/portfolio</p>
+        <button class="btn primary qr-done js-close-qr" type="button">Close</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // The address is assembled from parts at click time so it never
+        // appears written out anywhere in the page.
+        function address() {
+          return 'jasongerman' + '@' + ['protonmail', 'com'].join('.');
+        }
+        function copyText(text, done) {
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'absolute';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            done(ok);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+          } else {
+            fallback();
+          }
+        }
+        var triggers = document.querySelectorAll('.js-copy-email');
+        Array.prototype.forEach.call(triggers, function (el) {
+          el.addEventListener('click', function () {
+            copyText(address(), function (ok) {
+              var original = el.getAttribute('data-label');
+              if (!original) {
+                original = el.textContent;
+                el.setAttribute('data-label', original);
+              }
+              el.textContent = ok ? 'Copied' : 'Copy failed';
+              setTimeout(function () { el.textContent = original; }, 2200);
+            });
+          });
+        });
+        // QR code overlay: the code itself is a fixed image for this
+        // page's public address, baked in at build time.
+        var overlay = document.getElementById('qr-overlay');
+        var lastFocus = null;
+        function openQr() {
+          lastFocus = document.activeElement;
+          overlay.hidden = false;
+          document.body.style.overflow = 'hidden';
+          var x = overlay.querySelector('.qr-close-x');
+          if (x) { x.focus(); }
+        }
+        function closeQr() {
+          overlay.hidden = true;
+          document.body.style.overflow = '';
+          if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+        }
+        Array.prototype.forEach.call(document.querySelectorAll('.js-show-qr'), function (el) {
+          el.addEventListener('click', openQr);
+        });
+        Array.prototype.forEach.call(overlay.querySelectorAll('.js-close-qr'), function (el) {
+          el.addEventListener('click', closeQr);
+        });
+        overlay.addEventListener('click', function (e) {
+          if (e.target === overlay) { closeQr(); }
+        });
+        document.addEventListener('keydown', function (e) {
+          if ((e.key === 'Escape' || e.key === 'Esc') && !overlay.hidden) { closeQr(); }
+        });
+        // ARMINTA live step count, fetched from her public dashboard feed.
+        // On load the pill first shows the last count this browser
+        // fetched, stored in localStorage. A successful fetch updates
+        // both the pill and the stored value. With no stored value and
+        // no feed, the pill keeps the static fallback printed in the
+        // span ("5,000,000+"), which a stored or live count replaces.
+        var stepEl = document.getElementById('arminta-step-count');
+        var stepStorageKey = 'arminta-step-count';
+        function showStepCount(num) {
+          stepEl.textContent = num.toLocaleString('en-US') + ' steps';
+        }
+        if (stepEl) {
+          try {
+            var storedStep = window.localStorage.getItem(stepStorageKey);
+            if (storedStep !== null && storedStep !== '') {
+              var storedNum = Number(storedStep);
+              if (isFinite(storedNum)) { showStepCount(storedNum); }
+            }
+          } catch (e) {}
+        }
+        if (stepEl && window.fetch) {
+          fetch('https://gist.githubusercontent.com/mematron/27ec34034b4aed5d2cdd7563738fe5be/raw/arminta_stats.json')
+            .then(function (r) {
+              if (!r.ok) { throw new Error('feed unavailable'); }
+              return r.json();
+            })
+            .then(function (data) {
+              var n = data ? data.step_count : null;
+              var num = typeof n === 'number' ? n : (typeof n === 'string' ? Number(n) : NaN);
+              if (isFinite(num)) {
+                showStepCount(num);
+                try { window.localStorage.setItem(stepStorageKey, String(num)); } catch (e) {}
+              }
+            })
+            .catch(function () {});
+        }
+      })();
+    </script>
+  </body>
+</html>
