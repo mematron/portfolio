@@ -934,7 +934,7 @@
       .more-item { display: flex; gap: 16px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
       a.more-item { text-decoration: none; color: var(--ink); }
       a.more-item:hover { border-color: var(--accent); }
-      .more-item img { width: 128px; height: 88px; object-fit: cover; border-radius: 8px; flex: none; }
+      .more-item a { color: inherit; text-decoration: none; } .more-item p a { color: var(--accent); text-decoration: underline; } .more-item img { width: 128px; height: 88px; object-fit: cover; border-radius: 8px; flex: none; }
       .more-item h3 { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
       .more-item p { margin: 0; color: var(--ink-2); font-size: 15px; }
       @media (max-width: 640px) {
@@ -1320,13 +1320,13 @@
               <p>Integument's companion on Steam, a second game in its own right: one organism in depth, with anatomical diagrams, a glossary, and ultrastructural analysis.</p>
             </div>
           </a>
-          <a class="more-item" href="https://github.com/mematron/ISS-Tracker" target="_blank" rel="noopener">
-            <img src="assets/img-2b347efc9e50.jpg" alt="Three frames from the Orbital demo video: the ORBITAL title screen and, below, the live tracker map with the station's position, altitude, and velocity" width="1160" height="1094" loading="lazy" />
+          <div class="more-item">
+            <a href="https://www.youtube.com/watch?v=JzaEnWLwKNg" target="_blank" rel="noopener" aria-label="Watch the Orbital demo video on YouTube"><img src="assets/img-2b347efc9e50.jpg" alt="Three frames from the Orbital demo video: the ORBITAL title screen and, below, the live tracker map with the station's position, altitude, and velocity" width="1160" height="1094" loading="lazy" /></a>
             <div>
-              <h3>Orbital</h3>
+              <h3><a href="https://github.com/mematron/ISS-Tracker" target="_blank" rel="noopener">Orbital</a></h3>
               <p>A real-time tracker for the International Space Station, built in Processing: the Earth plotted from coordinates, all math and code, and the station's position, altitude, and velocity updated live from telemetry.</p>
             </div>
-          </a>
+          </div>
           <a class="more-item" href="https://www.behance.net/gallery/52447609/Jarhead-Zero-Zero" target="_blank" rel="noopener">
             <img src="assets/img-3c7e1d815ba4.jpg" alt="Jarhead Zero Zero: a head in a jar, the robot body it rides on, and a sheet of facial expressions" width="4633" height="1000" loading="lazy" />
             <div>
@@ -1341,13 +1341,13 @@
               <p>The companion book to BIOS of Being: reality itself as the operating system, the mind as its processes. A physical copy is in the San Diego Central Library's permanent collection.</p>
             </div>
           </a>
-          <a class="more-item" href="https://mematron.hearnow.com/" target="_blank" rel="noopener">
-            <img src="assets/img-afc219d452f5.jpg" alt="Two views of BIOS_OS: The Sonification Cycle: the album cover and its HearNow page" width="1200" height="1764" loading="lazy" />
+          <div class="more-item">
+            <a href="https://mematron.hearnow.com/" target="_blank" rel="noopener"><img src="assets/img-afc219d452f5.jpg" alt="Two views of BIOS_OS: The Sonification Cycle: the album cover and its HearNow page" width="1200" height="1764" loading="lazy" /></a>
             <div>
-              <h3>BIOS_OS: The Sonification Cycle</h3>
-              <p>The soundtrack to BIOS of Being: 24 tracks, about 76 minutes, translating the Consciousness OS Manual into song, section by section.</p>
+              <h3><a href="https://mematron.hearnow.com/" target="_blank" rel="noopener">BIOS_OS: The Sonification Cycle</a></h3>
+              <p>The soundtrack to BIOS of Being: 24 tracks, about 76 minutes, translating the Consciousness OS Manual into song, section by section. The full lyrics live in the <a href="https://ardorlyceum.itch.io/bios/devlog/1482821/system-update-master-registry-lyric-database-uplink-active" target="_blank" rel="noopener">Master Registry on itch.io</a>, a 51-page technical lyric manual covering all 24 sections.</p>
             </div>
-          </a>
+          </div>
         </div>
       </section>
 
