@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Jason German, Creative Technologist, AI Architect and Illustrator in San Diego, CA. Builder of ARMINTA, an autonomous AI that learns 24/7, plus SUKOSHI, Integument on Steam, and BIOS of Being. Open to opportunities in Creative Technology, Applied AI, Autonomous Systems and R&amp;D." />
+    <meta name="description" content="Jason German, Creative Technologist in San Diego, CA. Builder of ARMINTA, an autonomous AI that learns 24/7, plus SUKOSHI, Integument on Steam, and BIOS of Being. Open to opportunities in Creative Technology, Applied AI, Autonomous Systems and R&amp;D." />
     <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/8386880?v=4&amp;s=64" />
     <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/8386880?v=4&amp;s=180" />
     <title>Jason German, Creative Technologist, AI Architect and Illustrator</title>
@@ -122,6 +122,7 @@
         background: #2e9e4f; flex: none;
       }
       @media (prefers-color-scheme: dark) { .status .dot { background: #4cc96e; } }
+      .live-line { margin: 10px 0 4px; }
       .live-steps-pill {
         display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
         font-family: "IBM Plex Mono", ui-monospace, monospace;
@@ -217,12 +218,12 @@
         width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;
         background: #191512;
       }
-      @media (min-width: 761px) {
-        .start-card img { max-height: 280px; }
-        .start-here-grid .start-card:nth-child(1) img,
-        .start-here-grid .start-card:nth-child(3) img { object-position: top center; }
-      }
-      .start-here-grid .start-card:nth-child(2) img { object-position: left center; }
+@media (min-width: 761px) {
+  .start-card img { max-height: 280px; }
+  .start-here-grid .start-card:nth-child(1) img,
+  .start-here-grid .start-card:nth-child(3) img { object-position: top center; }
+}
+.start-here-grid .start-card:nth-child(2) img { object-position: left center; }
       .start-card .start-label {
         display: flex; align-items: center; justify-content: center;
         min-height: 48px; padding: 10px 16px;
@@ -281,6 +282,7 @@
         display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
         margin-top: 22px;
       }
+      .fab-card { grid-column: 1 / -1; }
       .card {
         background: var(--surface); border: 1px solid var(--line);
         border-radius: 16px; overflow: hidden;
@@ -923,13 +925,21 @@
       @media (max-width: 640px) {
         .hero { padding-top: 42px; }
         .facts { grid-template-columns: 1fr; }
-        /* Button groups: even two-column grid instead of a ragged wrap.
-           A lone last button spans the full row. Desktop untouched. */
-        .toplinks { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
-        .contact-row { display: grid; grid-template-columns: 1fr 1fr; }
-        .card-links:has(> :nth-child(2)) { display: grid; grid-template-columns: 1fr 1fr; }
-        .toplinks > :last-child:nth-child(odd),
-        .contact-row > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+      }
+
+      /* Mockup additions: ARMINTA findings block and the compact More work list */
+      .arminta-findings { margin-top: 18px; }
+      .arminta-findings h4 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+      .more-list { display: grid; gap: 14px; margin-top: 22px; }
+      .more-item { display: flex; gap: 16px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+      a.more-item { text-decoration: none; color: var(--ink); }
+      a.more-item:hover { border-color: var(--accent); }
+      .more-item img { width: 128px; height: 88px; object-fit: cover; border-radius: 8px; flex: none; }
+      .more-item h3 { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+      .more-item p { margin: 0; color: var(--ink-2); font-size: 15px; }
+      @media (max-width: 640px) {
+        .more-item { align-items: flex-start; }
+        .more-item img { width: 96px; height: 72px; }
       }
     </style>
   </head>
@@ -968,7 +978,7 @@
               <img src="assets/img-03f90f9f0ded.jpg" alt="Two views of Integument: a face analysis screen above, with a DNA helix, skin cross-section, and labeled creature diagram beside a close-up face, and a labeled creature scene below showing the Meddigagoe lifeform among scanned skin lifeforms" width="6439" height="1000" loading="lazy" />
               <span class="start-label">Integument</span>
             </a>
-            <a class="start-card" href="#ascii-superuser">
+            <a class="start-card" href="fabrication.html#ascii-superuser">
               <img src="assets/img-d863f745e76d.jpg" alt="Actor Elder Caballero wearing the full costume alone on the blue backdrop: full-face mask on, quilted vest, hip pouch, and strapped leg panels, the backdrop walls dotted with tracking markers" width="1529" height="2048" loading="lazy" />
               <span class="start-label">ASCII: Superuser</span>
             </a>
@@ -976,7 +986,7 @@
         </div>
 
         <p class="title-line">Creative Technologist, AI Architect and Illustrator. <em>Autonomous AI</em> that learns 24/7, <em>interactive 3D</em> that feels alive.</p>
-        <p class="pitch">Thirty years across software, interactive systems, illustration, and physical fabrication. This portfolio demonstrates mastery across disciplines: UI, UX, electronics, programming, 3D modeling, illustration, and graphic design. It is one practice, not separate careers, and nearly every piece here uses several of those disciplines at once.</p>
+        <p class="pitch">Thirty years across software, interactive systems, illustration, and physical fabrication.</p>
         <p class="opportunities">Open to opportunities in Creative Technology, Applied AI, Autonomous Systems and Research &amp; Development.</p>
         <p class="framing">Artist and programmer, both, my whole life. I wrote my first AI at 12, on a TI-99/4A, in 1982, and I have painted and coded side by side ever since. Each side shapes the other: I code the way I paint, by instinct and feel, and that is why my homebrew autonomous agents have functional emotional and dream states.</p>
 
@@ -996,7 +1006,7 @@
 
       <section id="work" aria-labelledby="work-h">
         <div class="sec-head"><h2 id="work-h">The work</h2></div>
-        <p class="sec-note">Nine shipped projects, all live. Start with ARMINTA: running now, dashboard public.</p>
+        <p class="sec-note">Shipped projects, all live. Start with ARMINTA: running now, dashboard public.</p>
 
         <div class="featured">
 
@@ -1005,27 +1015,22 @@
             <div class="card-body">
               <div class="card-top"><h3>ARMINTA</h3><span class="kind">Autonomous AI Research &amp; Development</span></div>
               <p class="what">ARMINTA is a continuously operating autonomous causal discovery agent designed to learn through direct interaction with her computational environment. She forms hypotheses, performs interventions, evaluates outcomes and builds a persistent empirical model of cause and effect. ARMINTA is designed not only to learn within her existing architecture, but also to participate in the evolution of that architecture.</p>
+              <div class="arminta-findings">
+                <h4>What she has found</h4>
+                <ul class="proof">
+                  <li>ARMINTA experiments on the machine she lives on. Across 331 interventions, relaxing the CPU governor lowered I/O wait, with over twice the effect under heat stress.</li>
+                  <li>Weather tracked her machine's temperature and load, but gave her nothing to act on, so she retired all 12 weather hypotheses.</li>
+                  <li>Across 385 records, compacting memory lowered memory pressure, and the effect was stronger under heat stress.</li>
+                </ul>
+              </div>
+              <p class="live-line"><span class="live-steps-pill"><span class="live-dot" aria-hidden="true"></span><span class="live-label">LIVE</span> <span id="arminta-step-count">5,000,000+</span></span> <span class="live-steps-caption">steps of empirical operation, counted live from her dashboard feed.</span></p>
               <ul class="proof">
-                <li>Operates continuously as a self-directed Python agent on dedicated hardware.</li>
-                <li>Practices empirical causal discovery through real system interventions: she forms hypotheses, performs interventions and evaluates outcomes.</li>
                 <li>Maintains persistent episodic memory and an evolving causal world model.</li>
                 <li>Directs her own experimentation and hypothesis generation, selecting her own operational modes, experiments and investigative objectives.</li>
                 <li>Evolves through her autonomous Wish Pipeline: self-directed capability development through evidence-based gap detection, candidate procurement, shadow evaluation, evolutionary grading, deterministic AST-based code generation and validated runtime integration, without mandatory human approval.</li>
-                <li>Built on my own named systems: <a href="https://github.com/mematron/Arminta#the-dream-cycle-consolidation-and-paramorphic-learning" target="_blank" rel="noopener">Paramorphic Learning</a>, my meta-learning framework, and the <a href="https://github.com/mematron/Arminta#mosaiccore-expanding-world-model" target="_blank" rel="noopener">Mosaic Core</a>, the module registry first built for Minuet.</li>
-                <li><span class="live-steps-pill"><span class="live-dot" aria-hidden="true"></span><span class="live-label">LIVE</span> <span id="arminta-step-count">-</span></span><span class="live-steps-caption">steps of empirical operation, counted live from her dashboard feed.</span></li>
+                <li>Built on my own named systems: <a href="https://github.com/mematron/Arminta#the-dream-cycle-consolidation-and-paramorphic-learning" target="_blank" rel="noopener">Paramorphic Learning</a> and the <a href="https://github.com/mematron/Arminta#mosaiccore-expanding-world-model" target="_blank" rel="noopener">Mosaic Core</a>, the module registry first built for Minuet.</li>
               </ul>
-              <details class="arch-details">
-                <summary>Architecture in depth</summary>
-                <ul class="proof">
-                <li>She grows her own language: LexicalCore builds a vocabulary from her episode logs and the pages she reads, grounds words in sensor observations, and keeps definitions tied to their sources. Her WebLearner keeps a list of open questions, reads Wikipedia and MDN to answer them, and lets sourced answers graduate into the lexicon.</li>
-                <li>She has hobbies: HobbyCore samples the outside world (network latency, fan speed, battery cycles, even the position of the sun) only when her emotional state is receptive, and each interest grows or fades by whether it finds new correlations. She even feels anticipation and deflation around her own step count milestones. Her Somatic Confidence model tracks how reliable each signal has been in each kind of situation, and when those confidences diverge sharply, she logs a 'Spidey Sense' event.</li>
-                <li>She protects herself from bad lessons: her Poison Registry forbids whole classes of causal edges by construction, including any edge claiming her actions cause the memory daemon's kills, so she learns which states precede trouble instead. A companion Kill Ineffective Registry remembers the processes she has killed again and again without improvement, so she stops spending effort there.</li>
-                <li>She expands her own toolkit under quarantine: new actions are proposed from gaps in her causal coverage, trial run in a sandbox under a timeout, and retired forever after three failures. Only survivors join the live action set.</li>
-                <li>She keeps house ahead of time: Circadian Memory Look-Ahead compacts memory during a predicted lull before a historically heavy hour, and PriorityShift learns by reinforcement how far to lower a process's priority when its window loses focus.</li>
-                <li>Her hypotheses tell their story first: in DREAM mode a proposed mechanism must be written as a plain language explanation before it may be tested, and the failures feed a model of her own failure patterns.</li>
-                <li>Deeper in the architecture: a FalsificationScheduler flags stale hypotheses for re-testing in DREAM; an AnomalyClusterer crystallizes recurring anomalies into named clusters; CausalRollout plans over the causal graph; a PolicyDistiller carries what she has learned between situations; an InformationGainEstimator picks the probe that teaches her the most; Precognitive Launch Detection locks the CPU governor before a known workload fires; and a Continuity Advisor issues hardware stress verdicts across sessions. Her causal graph is temporal: every edge carries the lag between an action and its effect, kept in separate tables for different situations. And a Semantic Index over her episode memory lets similar past moments vote on her mode and supply counterfactuals.</li>
-                </ul>
-              </details>
+<p class="arch-note">Architecture in depth: the full architecture notes live on <a href="https://github.com/mematron" target="_blank" rel="noopener">GitHub</a>.</p>
               <p class="tech-line"><strong>Technologies:</strong> Python, Reinforcement Learning, Causal Discovery, Autonomous Agents, Persistent Memory, Self-Modifying Systems.</p>
               <div class="card-links">
                 <a class="btn primary" href="https://mematron.github.io/arminta-status/" target="_blank" rel="noopener">Live Dashboard</a>
@@ -1039,13 +1044,13 @@
         <div class="projects">
 
           <article class="card" id="integument">
-            <img class="natural" src="assets/img-03f90f9f0ded.jpg" alt="Two views of Integument: a face analysis screen above, with a DNA helix, skin cross-section, and labeled creature diagram beside a close-up face, and a labeled creature scene below showing the Meddigagoe lifeform among scanned skin lifeforms" width="6439" height="1000" loading="lazy" />
+            <img class="natural" src="assets/img-f9bd86f29b9f.jpg" alt="The Integument Nano Sphere Microscope interface: a dense gold-on-black control surface with scan readouts, a color analysis wheel, and the creature portrait it is examining" width="1282" height="736" loading="lazy" />
             <div class="card-body">
               <div class="card-top"><h3>Integument</h3><span class="kind">On Steam</span></div>
-              <p class="what">A living illustration on Steam: an interactive sci-fi microscope interface where patterns and shapes reveal the lifeforms on your skin, also known as Integument. Its DLC, Database: Gates, is a second game in its own right, and it has its own card below. I did the story, art, code, animation, 3D models, voiceovers, and music.</p>
+              <p class="what">A living illustration on Steam: an interactive sci-fi microscope interface where patterns and shapes reveal the lifeforms on your skin, also known as Integument. Its DLC, Database: Gates, is a second game in its own right. I did the story, art, code, animation, 3D models, voiceovers, and music.</p>
               <ul class="proof">
                 <li><strong>Released on Steam</strong> in January 2023, free to download</li>
-                <li><strong>35,786 downloads</strong> on Steam</li>
+                <li><strong>35,786</strong> downloads on Steam</li>
                 <li>An interactive illustration built as a microscope interface</li>
                 <li>Art, code, and sound by Jason German</li>
               </ul>
@@ -1057,7 +1062,7 @@
             </div>
           </article>
 
-          <article class="card">
+<article class="card">
             <img class="natural" src="assets/img-24bda09a4dd0.jpg" alt="Two views of SUKOSHI: the full app on the left with its controls, knowledge list, and activity log, and a zoomed Concept Graph on the right showing the node web around Ocean, Internet, and Love" width="2620" height="1145" loading="lazy" />
             <div class="card-body">
               <div class="card-top"><h3>SUKOSHI</h3><span class="kind">Browser AI</span></div>
@@ -1078,24 +1083,7 @@
             </div>
           </article>
 
-          <article class="card">
-            <img class="natural" src="assets/img-bd4b8c3b31ab.jpg" alt="Four views of Database: Gates from its Steam page: the Integument Database: Gates title screen, the GATES analysis interface from its trailer, and the FIG. 1 and FIG. 2 anatomical diagrams of the Gates organism" width="5295" height="1000" loading="lazy" />
-            <div class="card-body">
-              <div class="card-top"><h3>Database: Gates</h3><span class="kind">Integument companion, on Steam</span></div>
-              <p class="what">The companion to Integument, released as its DLC and built as a second game in its own right. Where Integument ranges across the lifeforms on your skin, Database: Gates goes deep on one organism, with anatomical diagrams, a glossary, and ultrastructural analysis. Story, art, code, animation, 3D models, voiceovers, and music by Jason German.</p>
-              <ul class="proof">
-                <li>Released on Steam as Integument's paid DLC</li>
-                <li>A second game, not an add-on pack</li>
-                <li>Art, code, and sound by Jason German</li>
-              </ul>
-              <div class="tags"><span class="tag">Interactive 3D</span><span class="tag">Illustration</span><span class="tag">Steam release</span></div>
-              <div class="card-links">
-                <a class="btn primary" href="https://store.steampowered.com/app/2139080/" target="_blank" rel="noopener">View on Steam</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
+<article class="card">
             <img class="natural" src="assets/img-cf3a93c75e6c.png" alt="The SERIX glyph A on its own: a single gold glyph in flowing calligraphic strokes." width="512" height="512" loading="lazy" />
             <div class="card-body">
               <div class="card-top"><h3>SERIX</h3></div>
@@ -1106,907 +1094,34 @@
             </div>
           </article>
 
-          <article class="card">
-            <a href="https://www.youtube.com/watch?v=JzaEnWLwKNg" target="_blank" rel="noopener" aria-label="Watch the Orbital demo video on YouTube"><img class="natural" src="assets/img-2b347efc9e50.jpg" alt="Three frames from the Orbital demo video: the ORBITAL title screen and its circular loading pie at 44 percent on top, and below, the live tracker map over the Indian Ocean with the station's position, altitude, and velocity" width="1160" height="1094" loading="lazy" /></a>
-            <div class="card-body">
-              <div class="card-top"><h3>Orbital</h3></div>
-              <p class="what">A real-time tracker for the International Space Station, built in Processing. The Earth is plotted from coordinates, all math and code, and the station's position, altitude, and velocity update live from telemetry. Click the picture to watch it load and run.</p>
-              <div class="card-links">
-                <a class="btn primary" href="https://github.com/mematron/ISS-Tracker" target="_blank" rel="noopener">View on GitHub</a>
-              </div>
+<article class="card">
+          <img class="natural" src="assets/img-5c491f6f4d11.jpg" alt="Two pages from BIOS of Being: the mainframe home screen above, and the Archivist's Note page below, opening with the words This is not the Human Manual" width="1909" height="1880" loading="lazy" />
+          <div class="card-body">
+            <div class="card-top"><h3>BIOS of Being</h3><span class="kind">Interactive terminal</span></div>
+            <p class="what">A free browser-based interactive terminal that treats reality as an operating system, and your mind as a program inside it. Navigate a diagnostic interface. Execute commands. Decrypt the architecture of your own awareness. The terminal is not a metaphor. The system you are interacting with is the one you call reality.</p>
+            <ul class="proof">
+              <li>Includes a <strong>24-track Sonification Cycle</strong> and a built-in AI familiar</li>
+              <li>That familiar, the <strong>Daemon Familiar</strong>, is an updated version of SUKOSHI, still running Paramorphic Learning: SUKOSHI was rethemed into BIOS of Being, and the familiar is that lineage carried forward.</li>
+              <li>Free to play in the browser, progression gated by reading and solving</li>
+            </ul>
+            <div class="tags"><span class="tag">Interactive fiction</span><span class="tag">JavaScript</span><span class="tag">Writing</span><span class="tag">Sound</span></div>
+            <div class="card-links">
+              <a class="btn primary" href="https://ardorlyceum.itch.io/bios" target="_blank" rel="noopener">Play it on itch.io</a>
             </div>
-          </article>
-
-          <article class="card">
-            <img class="natural" src="assets/img-3c7e1d815ba4.jpg" alt="Jarhead Zero Zero: a head in a jar, the robot body it rides on, and a sheet of facial expressions" width="4633" height="1000" loading="lazy" />
-            <div class="card-body">
-              <div class="card-top"><h3>Jarhead Zero Zero</h3><span class="kind">On Behance</span></div>
-              <p class="what">Character and machine design in 3D: a head in a jar, the robot body it rides on, and a full sheet of facial expressions.</p>
-              <div class="fab-grid" style="margin-top:16px">
-                <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr">
-                  <figure class="fab-item" style="--ar:0.7726; --col:1">
-                    <img src="assets/img-e563ae77e33f.jpg" alt="Wireframe sheet for Jarhead Zero Zero: close-up views of the robot body's arms and circular drive unit, the model before rendering" width="700" height="906" loading="lazy" />
-                  </figure>
-                  <figure class="fab-item" style="--ar:0.7726; --col:2">
-                    <img src="assets/img-f9f5c4c4cfae.jpg" alt="Wireframe sheet for Jarhead Zero Zero: the jar unit from the front and the back, the model before rendering" width="700" height="906" loading="lazy" />
-                  </figure>
-                </div>
-              </div>
-              <div class="card-links">
-                <a class="btn primary" href="https://www.behance.net/gallery/52447609/Jarhead-Zero-Zero" target="_blank" rel="noopener">View on Behance</a>
-              </div>
-            </div>
-          </article>
-
-          <div class="bios-group" role="group" aria-label="BIOS of Being family: the terminal, the Consciousness OS Manual, and the Sonification Cycle">
-
-          <article class="card bios-card">
-            <img class="natural" src="assets/img-5c491f6f4d11.jpg" alt="Two pages from BIOS of Being: the mainframe home screen above, and the Archivist's Note page below, opening with the words This is not the Human Manual" width="1909" height="1880" loading="lazy" />
-            <div class="card-body">
-              <div class="card-top"><h3>BIOS of Being</h3><span class="kind">Interactive terminal</span></div>
-              <p class="what">A free browser-based interactive terminal that treats reality as an operating system, and your mind as a program inside it. Navigate a diagnostic interface. Execute commands. Decrypt the architecture of your own awareness. The terminal is not a metaphor. The system you are interacting with is the one you call reality.</p>
-              <ul class="proof">
-                <li>Includes a <strong>24-track Sonification Cycle</strong> and a built-in AI familiar</li>
-                <li>That familiar, the <strong>Daemon Familiar</strong>, is an updated version of SUKOSHI, still running Paramorphic Learning: SUKOSHI was rethemed into BIOS of Being, and the familiar is that lineage carried forward.</li>
-                <li>Its Daemon Familiar runs <a href="https://ardorlyceum.itch.io/sukoshi/devlog/957213/introducing-paramorphic-learning-its-vision-for-sukoshi" target="_blank" rel="noopener">Paramorphic Learning</a>, a more advanced version than the one SUKOSHI started with, and the same framework Jason German later carried into ARMINTA.</li>
-                <li>Free to play in the browser, progression gated by reading and solving</li>
-              </ul>
-              <div class="tags"><span class="tag">Interactive fiction</span><span class="tag">JavaScript</span><span class="tag">Writing</span><span class="tag">Sound</span></div>
-              <div class="card-links">
-                <a class="btn primary" href="https://ardorlyceum.itch.io/bios" target="_blank" rel="noopener">Play it on itch.io</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <img class="natural" src="assets/img-b19940b0a98e.jpg" alt="Six views of the Consciousness OS Manual and the printed metal cards made for it, over 2,000 printed: its cover, a meditating figure traced with circuitry under the title Consciousness Operating System Manual; the System Architecture page, defining the Substrate and the Hardware; the Glossary page, defining Substrate, reality.exe, and Kernel; the confidential letter that went out with the cards, headed The Public Terminal: The Coherence Test and stamped CONFIDENTIAL, with a printed brain-circuit card attached; a close-up of four of the anodized aluminum card types, made by dye sublimation, including cards reading BIOS_OS Consciousness Operating System and BIOS of Being; and a hand holding the cards, the neon circuit-head front and the QR code back" width="6547" height="1000" loading="lazy" />
-            <div class="card-body">
-              <div class="card-top"><h3>Consciousness OS Manual</h3><span class="kind">BIOS of Being companion, the book</span></div>
-              <p class="what">The companion book to BIOS of Being, written as the game's DLC first and a book in its own right. It documents the whole system, its archetypes, and its terminology: reality itself as the operating system, the mind as its processes. 100+ pages, written and designed by Jason German.</p>
-              <ul class="proof">
-                <li>A physical copy is in the San Diego Central Library's permanent collection, where anyone can read it free</li>
-                <li>A paid DLC: the PDF, printed as a physical edition</li>
-                <li>Written and designed by Jason German</li>
-                <li>The metal promo cards were all Jason German's own work too: artwork, pressing, and printing, dye sublimation on anodized aluminum, over 2,000 made by hand</li>
-              </ul>
-              <div class="tags"><span class="tag">Book</span><span class="tag">Systems design</span><span class="tag">BIOS of Being</span></div>
-            </div>
-          </article>
-
-          <article class="card bios-card">
-            <img class="natural" src="assets/img-afc219d452f5.jpg" alt="Two views of BIOS_OS: The Sonification Cycle: the album cover above, a meditating figure traced with circuitry and system diagrams, and the album's HearNow page below, showing its title and the opening tracks System Startup, SDK, Persona.app, and Peer Connect" width="1200" height="1764" loading="lazy" />
-            <div class="card-body">
-              <div class="card-top"><h3>BIOS_OS: The Sonification Cycle</h3><span class="kind">Soundtrack</span></div>
-              <p class="what">The soundtrack to BIOS of Being, released as an album in its own right. Twenty-four tracks that translate the 100+ page Consciousness OS Manual into song, section by section. Same system, different interface: the manual you can hear.</p>
-              <ul class="proof">
-                <li><strong>24 tracks, about 76 minutes</strong>, released 2026.</li>
-                <li>A literal translation of the manual. Every song represents a section.</li>
-                <li>Distributed by <strong>CD Baby</strong> to Spotify, Apple Music, and <strong>150+ streaming platforms</strong></li>
-                <li>The full lyrics live in the Master Registry on itch.io, a 51-page technical lyric manual covering all 24 sections</li>
-              </ul>
-              <div class="tags"><span class="tag">Album</span><span class="tag">Sonification</span><span class="tag">Soundtrack</span><span class="tag">CD Baby</span></div>
-              <div class="card-links">
-                <a class="btn primary" href="https://mematron.hearnow.com/" target="_blank" rel="noopener">Listen on HearNow</a>
-                <a class="btn primary" href="https://ardorlyceum.itch.io/bios/devlog/1482821/system-update-master-registry-lyric-database-uplink-active" target="_blank" rel="noopener">Master Registry on itch.io</a>
-              </div>
-            </div>
-          </article>
-
           </div>
+        </article>
+
+          <article class="card fab-card">
+            <div class="card-body">
+              <div class="card-top"><h3>Fabrication and builds</h3><span class="kind">Own page</span></div>
+              <p class="what">Props, sets, stores, and machines I built by hand: thirty years of one-off, technically demanding pieces that had to work in the real world. The full fabrication archive has its own page.</p>
+              <div class="card-links">
+                <a class="btn primary" href="fabrication.html">Fabrication and builds</a>
+              </div>
+            </div>
+          </article>
 
         </div>
-      </section>
-
-      <section aria-labelledby="fabrication-h">
-        <div class="sec-head"><h2 id="fabrication-h">Fabrication</h2></div>
-        <p class="sec-note">Fabricator and maker. Thirty years of one-off, technically demanding pieces that have to work in the real world: props built by hand, stores pre-visualized before they opened, vehicles designed for games, all of it modeled, drawn, and rendered before it was built.</p>
-        <div class="builds-group" aria-labelledby="builds-group-h">
-          <div class="builds-group-head">
-            <h3 id="builds-group-h">The Builds</h3>
-            <p class="builds-group-intro">The pieces I built by hand: the suit, the rig, the sets, and the backpack. Found, fabricated, and purchased parts.</p>
-          </div>
-        <article class="fab-plate">
-          <h3>The Pressure Suit</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:0.7114fr 0.7368fr 0.67fr">
-              <figure class="fab-item" style="--ar:0.7114; --col:1">
-                <img src="assets/img-29432696f4c6.jpg" alt="Pressure suit, built by hand, 1993. That's me inside it." width="700" height="984" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:3">Pressure suit, built by hand, 1993. That's me inside it. The bulk of it is a real chemical protection suit, with found materials added and the rest fabricated by me.</p>
-              <figure class="fab-item" style="--ar:0.7368; --col:2">
-                <img src="assets/img-43a907cab67c.jpg" alt="The Pressure Suit" width="700" height="950" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.67; --col:3">
-                <img src="assets/img-b89992bc532c.jpg" alt="The Pressure Suit" width="670" height="1000" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </article>
-        <article class="fab-plate" id="ascii-superuser">
-          <h3>ASCII: Superuser</h3>
-          <p style="font-size:16.5px;line-height:1.55;color:var(--ink-2);margin:0 0 16px;max-width:46em">ASCII: Superuser was a science fiction series shot in New York in 2011, part live action and part animation. I was its production designer, and I designed the overall look of the production.</p>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.3346fr 1.2353fr">
-              <figure class="fab-item" style="--ar:1.3346; --col:1">
-                <img src="assets/img-c7600dd549e8.jpg" alt="The Portable Life Support System laid out on a tile floor: the pack with its circular back panel and black tube, the full-face mask below it, and the clear dotted tube looped around both" width="363" height="272" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.2353; --col:2">
-                <img src="assets/img-964c856cdc7d.jpg" alt="The Portable Life Support System standing on a table: the pack seen from the back, with two spray cans still beside it behind the straps" width="336" height="272" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:2; --span:1">This photo was taken when I had just finished it, spray cans still beside it.</p>
-            </div>
-            <div class="fab-row-group" style="--cols:0.8824fr 0.8199fr 0.864fr">
-              <figure class="fab-item" style="--ar:0.8824; --col:1">
-                <img src="assets/img-99ac025c4724.jpg" alt="Actor Elder Caballero wearing the Portable Life Support System in profile: the pack on his back, the full-face mask on, and the tube running between them" width="240" height="272" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.8199; --col:2">
-                <img src="assets/img-26c7ebbe4436.jpg" alt="Actor Elder Caballero wearing the Portable Life Support System, facing the camera: the full-face mask on, the pack straps over his shoulders, and the tubes running down to the pack" width="223" height="272" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.864; --col:3">
-                <img src="assets/img-978acf550c5c.jpg" alt="Actor Elder Caballero wearing the Portable Life Support System, seen from behind: the pack on his back with its circular panel and black tube, the mask in profile" width="235" height="272" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:0.7469fr 0.7469fr">
-              <figure class="fab-item" style="--ar:0.7469; --col:1">
-                <img src="assets/img-7f873a92b74f.jpg" alt="Actor Elder Caballero in the costume being fitted on set: he stands in the quilted vest and strapped leg panels while a man kneeling beside him adjusts a leg panel, and another man watches from a couch" width="1195" height="1600" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">In this photo I'm making adjustments to the actor's costume, which I designed and made. (Actor: Elder Caballero.)</p>
-              <figure class="fab-item" style="--ar:0.7469; --col:2">
-                <img src="assets/img-d0bc1e4636ef.jpg" alt="Actor Elder Caballero wearing the full costume alone on the blue backdrop: full-face mask on, quilted vest, hip pouch, and strapped leg panels, the backdrop walls dotted with tracking markers" width="1195" height="1600" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.3389fr 0.6663fr">
-              <figure class="fab-item" style="--ar:1.3389; --col:1">
-                <img src="assets/img-7bbce526d6d3.jpg" alt="Actor Elder Caballero in the full costume on the blue backdrop during the shoot, crew around him with lights, a reflector, and an iPad slate" width="1600" height="1195" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.6663; --col:2">
-                <img src="assets/img-ed127ad0318e.jpg" alt="Actor Elder Caballero on the blue backdrop holding the mask in one hand, one foot up on a wooden crate, the strapped leg panels and the barcode-like tracking marks on his sleeve and hip pouch clearly visible" width="1066" height="1600" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:0.7469fr 1.3389fr">
-              <figure class="fab-item" style="--ar:0.7469; --col:1">
-                <img src="assets/img-1cdcc244f7cc.jpg" alt="Actor Elder Caballero on the blue backdrop holding the mask at his side, the Portable Life Support System tube running from the pack on his back down his arm to the mask" width="1195" height="1600" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.3389; --col:2">
-                <img src="assets/img-73c51aeaf7b4.jpg" alt="Actor Elder Caballero from behind at the blue table, the Portable Life Support System frame on his back and the mask on the table, facing the crew and the camera on its tripod" width="1600" height="1195" loading="lazy" />
-              </figure>
-            </div>
-            <h4 class="fab-subhead">Coffee Shop</h4>
-            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr 1.897fr">
-              <figure class="fab-item" style="--ar:0.7726; --col:1">
-                <img src="assets/img-16953d1f1008.jpg" alt="Model sheet for Jackie's Coffeehouse and Florist from ASCII: Superuser: an angled view of the whole coffee shop and the floor plan below it" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-b1b74d9c6fcf.jpg" alt="Model sheet for the coffee bar from ASCII: Superuser: the counter and seating from two angles" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.897; --col:3">
-                <img src="assets/img-cc346dfbd1f6.jpg" alt="Line drawing of the coffee shop counter from ASCII: Superuser, the espresso machines and back bar drawn in outline, with one small color render set into the sheet" width="700" height="369" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr 1.2939fr">
-              <figure class="fab-item" style="--ar:0.7726; --col:1">
-                <img src="assets/img-94e77ca0437d.jpg" alt="Model sheet for the coffee shop study area from ASCII: Superuser: the counter seating and the long study tables" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-fa34132859c5.jpg" alt="Model sheet for the flower shop and its 3D bioprinters from ASCII: Superuser, the flower shop connected to the coffee shop" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.2939; --col:3">
-                <img src="assets/img-e299f22a17fd.jpg" alt="Model sheet of the coffee shop booths from ASCII: Superuser" width="700" height="541" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.7766fr 2.0528fr">
-              <figure class="fab-item" style="--ar:1.7766; --col:1">
-                <img src="assets/img-9a2da1a9103f.jpg" alt="The coffee shop dining hall from ASCII: Superuser, rendered dark, rows of chairs and tables" width="700" height="394" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:2.0528; --col:2">
-                <img src="assets/img-1577b8c1ce01.jpg" alt="Line drawing of the coffee shop dining area from ASCII: Superuser, the chairs and tables in outline" width="700" height="341" loading="lazy" />
-              </figure>
-            </div>
-            <h4 class="fab-subhead">Tech Conveyor Concepts</h4>
-            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr 0.7726fr">
-              <figure class="fab-item" style="--ar:0.7726; --col:1">
-                <img src="assets/img-bffe574108a0.jpg" alt="Model sheet for the tech conveyor from ASCII: Superuser: the circular conveyor platform from above, below, and the side" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-d2248eb2a201.jpg" alt="Model sheet for the tech conveyor's maglev pods from ASCII: Superuser: close-ups of the pods and the conveyor from above and below" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:3">
-                <img src="assets/img-99c6bc9cfe88.jpg" alt="Model sheet for the Network Operations Center from ASCII: Superuser: transparent views of the control room and a figure at its consoles" width="700" height="906" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:0.7045fr 0.5701fr 1.0989fr">
-              <figure class="fab-item" style="--ar:0.7045; --col:1">
-                <img src="assets/img-0ed5ffc48ff0.jpg" alt="Side view of a computer console from ASCII: Superuser, drawn in outline" width="527" height="748" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.5701; --col:2">
-                <img src="assets/img-6594a33ea66d.jpg" alt="Front view of a computer console from ASCII: Superuser, drawn in outline" width="427" height="749" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.0989; --col:3">
-                <img src="assets/img-c28d40770ca8.jpg" alt="Angled view of a computer console from ASCII: Superuser, drawn in outline" width="700" height="637" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.3861fr 1.0249fr">
-              <figure class="fab-item" style="--ar:1.3861; --col:1">
-                <img src="assets/img-214714a0c264.jpg" alt="Front view of a console unit from ASCII: Superuser, drawn in outline" width="700" height="505" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.0249; --col:2">
-                <img src="assets/img-15354c66a7ba.jpg" alt="A computer console from ASCII: Superuser shown open, drawn in outline" width="700" height="683" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.5fr 1.7766fr">
-              <figure class="fab-item" style="--ar:1.5; --col:1">
-                <img src="assets/img-82373445acf5.jpg" alt="The computer room doors from ASCII: Superuser, a render of the set's entry doors" width="3072" height="2048" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.7766; --col:2">
-                <img src="assets/img-4a85b141881d.jpg" alt="Render of a corridor from ASCII: Superuser, with the Portable Life Support System pack in it" width="700" height="394" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:2.3102fr 2.0772fr">
-              <figure class="fab-item" style="--ar:2.3102; --col:1">
-                <img src="assets/img-88329f72588a.jpg" alt="The corridor from ASCII: Superuser rendered in blue" width="700" height="303" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:2.0772; --col:2">
-                <img src="assets/img-2c7989e80ec2.jpg" alt="The vaulted corridor from ASCII: Superuser, a render looking down its arched length" width="700" height="337" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:2.0833fr 1.7766fr">
-              <figure class="fab-item" style="--ar:2.0833; --col:1">
-                <img src="assets/img-77e5ecc8e729.jpg" alt="The server room from ASCII: Superuser as an untextured clay render" width="700" height="336" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.7766; --col:2">
-                <img src="assets/img-336a95cde64d.jpg" alt="The quantum computer console from ASCII: Superuser, a workbench close-up from the corridor set" width="700" height="394" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.2939fr 0.438fr 1.2963fr">
-              <figure class="fab-item" style="--ar:1.2939; --col:1">
-                <img src="assets/img-cf5c1a859fa4.jpg" alt="Model sheet of the server room from ASCII: Superuser" width="700" height="541" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.438; --col:2">
-                <img src="assets/img-909ad94f32e1.jpg" alt="Story and design board for the set entryway from ASCII: Superuser" width="438" height="1000" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.2963; --col:3">
-                <img src="assets/img-f278e3f63614.jpg" alt="The ceiling unit from ASCII: Superuser, the server components with the ceiling lifted off the rack" width="700" height="540" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.2963fr 1.2963fr 1.7766fr">
-              <figure class="fab-item" style="--ar:1.2963; --col:1">
-                <img src="assets/img-bf32f41f1a3f.jpg" alt="Model sheet of a computer console from ASCII: Superuser, with the ASCII: Superuser banner on it" width="700" height="540" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.2963; --col:2">
-                <img src="assets/img-3b409614b89a.jpg" alt="A group of computer consoles from ASCII: Superuser on one model sheet" width="700" height="540" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.7766; --col:3">
-                <img src="assets/img-b1cc6128ae5f.jpg" alt="The console group from ASCII: Superuser rendered in green, the same consoles as the model sheet beside it" width="700" height="394" loading="lazy" />
-              </figure>
-            </div>
-            <h4 class="fab-subhead">The Apartment</h4>
-            <div class="fab-row-group" style="--cols:1.5fr 1.5fr">
-              <figure class="fab-item" style="--ar:1.5; --col:1">
-                <img src="assets/img-be56a97dd892.jpg" alt="The apartment set from ASCII: Superuser seen from above, a floor plan view of the rooms" width="1620" height="1080" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.5; --col:2">
-                <img src="assets/img-fe3f9fbc1f1b.jpg" alt="The apartment set from ASCII: Superuser at eye level" width="1620" height="1080" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:2.0231fr 0.7726fr">
-              <figure class="fab-item" style="--ar:2.0231; --col:1">
-                <img src="assets/img-6fe884baec7c.jpg" alt="The apartment bedroom from ASCII: Superuser in color, the bed lit in the room" width="700" height="346" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-36d179eed45e.jpg" alt="Model sheet of a tablet device from ASCII: Superuser" width="700" height="906" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr 0.7726fr">
-              <figure class="fab-item" style="--ar:0.7726; --col:1">
-                <img src="assets/img-925e8d0d393a.jpg" alt="Model sheet for the Quantum Computer Cluster Access Node from ASCII: Superuser: the access node from the front, side, and top" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-901e752e73de.jpg" alt="Model sheet for the Quantum Server Cluster Service Conduit from ASCII: Superuser: the equipment inside the conduit" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:3">
-                <img src="assets/img-97ab645c2fd9.jpg" alt="Wireframe views down the quantum server cluster conduit from ASCII: Superuser, the tunnel from two angles" width="700" height="906" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:2.0833fr">
-              <figure class="fab-item" style="--ar:2.0833; --col:1">
-                <img src="assets/img-8b067c2aba99.jpg" alt="The quantum server cluster conduit from ASCII: Superuser rendered, light coming through the tunnel walls" width="700" height="336" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr 0.7726fr">
-              <figure class="fab-item" style="--ar:0.7726; --col:1">
-                <img src="assets/img-2c89cbb678e8.jpg" alt="Model sheet for the hydrodynamic weapon from ASCII: Superuser: side views and transparent close-ups of the mechanism" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-0aa4d9d19fa7.jpg" alt="The bladed end of the hydrodynamic weapon from ASCII: Superuser, seen head-on and down the barrel" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:3">
-                <img src="assets/img-e0c1667b973b.jpg" alt="Model sheet for the Micromensa smart table from ASCII: Superuser: the table from the front, side, and top" width="700" height="906" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:0.7726fr 1.2478fr 1.5021fr">
-              <figure class="fab-item" style="--ar:0.7726; --col:1">
-                <img src="assets/img-7d91a5bad1b1.jpg" alt="The Micromensa smart table from ASCII: Superuser at an angle, its screen and equipment on the glass top" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.2478; --col:2">
-                <img src="assets/img-400881ed7c13.jpg" alt="The Micromensa smart table from ASCII: Superuser rendered, with smaller front and side views beside it" width="700" height="561" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.5021; --col:3">
-                <img src="assets/img-6924959bd268.jpg" alt="A workstation from ASCII: Superuser rendered light, the Saddleback computer" width="700" height="466" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.5021fr 1.2939fr">
-              <figure class="fab-item" style="--ar:1.5021; --col:1">
-                <img src="assets/img-005a548606e3.jpg" alt="A workstation from ASCII: Superuser rendered dark, the Saddleback computer" width="700" height="466" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.2939; --col:2">
-                <img src="assets/img-c40ff8bda1b0.jpg" alt="Model sheet of a processing building from ASCII: Superuser" width="700" height="541" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.2939fr 1.2939fr">
-              <figure class="fab-item" style="--ar:1.2939; --col:1">
-                <img src="assets/img-031a8f07f008.jpg" alt="Model sheet of a rotunda building from ASCII: Superuser" width="700" height="541" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.2939; --col:2">
-                <img src="assets/img-4e68751e6afd.jpg" alt="Model sheet of a stairwell from ASCII: Superuser" width="700" height="541" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </article>
-        <article class="fab-plate">
-          <h3>Set Design, Star Trek: The Next Generation</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.4458fr 1.0057fr">
-              <figure class="fab-item" style="--ar:1.4458; --col:1">
-                <img src="assets/img-d378711e1043.jpg" alt="A physical prototype, made as a reference for the actual sets." width="1200" height="830" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:2">A physical prototype, made as a reference for the actual sets. The tech look came from a scrap metal yard, where the material was free because it was plastic: mostly scrap from the aerospace and medical industries, shapes most people were not used to looking at, which is why it worked as science fiction. I would kitbash it, paint it, and finish it with pinstriping tape. The fake rock in one of the set designs is aluminum foil, spray painted. It came out like what the show's own sets used, just slightly thicker, and I got there on my own, by observation, without asking anyone how it was done.</p>
-              <figure class="fab-item" style="--ar:1.0057; --col:2">
-                <img src="assets/img-11a34e1ff9bd.jpg" alt="Set Design, Star Trek: The Next Generation" width="700" height="696" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.9886fr 0.7361fr">
-              <figure class="fab-item" style="--ar:1.9886; --col:1">
-                <img src="assets/img-ae51368b11c1.jpg" alt="Set Design, Star Trek: The Next Generation" width="700" height="352" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7361; --col:2">
-                <img src="assets/img-20349655aeb8.jpg" alt="Set Design, Star Trek: The Next Generation" width="700" height="951" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </article>
-        <article class="fab-plate">
-          <h3>Creature</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.5345fr 0.7726fr 1.0972fr">
-              <figure class="fab-item" style="--ar:1.5345; --col:1">
-                <img src="assets/img-bbcb6540d052.jpg" alt="Creature" width="1200" height="782" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-3b9ae1254650.jpg" alt="Creature" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.0972; --col:3">
-                <img src="assets/img-25f519bc9acf.jpg" alt="Creature" width="700" height="638" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </article>
-        <article class="fab-plate">
-          <h3>The Backpack</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:0.75fr 0.25fr">
-              <figure class="fab-item" style="--ar:0.75; --col:1">
-                <img src="assets/img-e022a260a6b1.jpg" alt="The Backpack" width="900" height="1200" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:2.1347fr 2.2638fr">
-              <figure class="fab-item" style="--ar:2.1347; --col:1">
-                <img src="assets/img-74368c01748f.webp" alt="The center console in SketchUp, top view: this is the part I modeled and printed on a Bambu X1 Carbon in PLA. The rest of the pack I made by hand." width="2314" height="1084" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">The center console in SketchUp, top view: this is the part I modeled and printed on a Bambu X1 Carbon in PLA. The rest of the pack I made by hand.</p>
-              <figure class="fab-item" style="--ar:2.2638; --col:2">
-                <img src="assets/img-ac96108f71b0.webp" alt="The center console in SketchUp, angled view: this is the part I modeled and printed on a Bambu X1 Carbon in PLA. The rest of the pack I made by hand." width="2386" height="1054" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:2; --span:1">The center console in SketchUp, angled view: this is the part I modeled and printed on a Bambu X1 Carbon in PLA. The rest of the pack I made by hand.</p>
-            </div>
-          </div>
-        </article>
-        <article class="fab-plate">
-          <h3>The Backpack, Finished</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:0.75fr 0.75fr 0.5625fr 0.75fr">
-              <figure class="fab-item" style="--ar:0.75; --col:1">
-                <img src="assets/img-3cf44b099ce5.jpg" alt="The Backpack, Finished" width="900" height="1200" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.75; --col:2">
-                <img src="assets/img-e1baf0d668e7.jpg" alt="The Backpack, Finished" width="900" height="1200" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.5625; --col:3">
-                <img src="assets/img-c9c354d7ca59.jpg" alt="The Backpack, Finished" width="675" height="1200" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.75; --col:4">
-                <img src="assets/img-484acf51a3b4.jpg" alt="The Backpack, Finished" width="900" height="1200" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </article>
-        <article class="fab-plate">
-          <h3>The Backpack, Details</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:0.75fr 0.75fr 0.75fr 0.75fr">
-              <figure class="fab-item" style="--ar:0.75; --col:1">
-                <img src="assets/img-db27689e34c8.jpg" alt="The Backpack, Details" width="900" height="1200" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.75; --col:2">
-                <img src="assets/img-0926a22ddc65.jpg" alt="The Backpack, Details" width="900" height="1200" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.75; --col:3">
-                <img src="assets/img-facc198e18cd.jpg" alt="The Backpack, Details" width="900" height="1200" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.75; --col:4">
-                <img src="assets/img-2c2cad2f8730.jpg" alt="The Backpack, Details" width="900" height="1200" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </article>
-        <article class="fab-plate">
-          <h3>The Backpack, the Build</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:0.5625fr 0.5625fr 0.75fr 0.75fr 0.5625fr 0.5625fr">
-              <figure class="fab-item" style="--ar:0.5625; --col:1">
-                <img src="assets/img-68cea0d5fd10.jpg" alt="Drawn on craft paper, prototyped in cardboard. The cardboard stayed in the finished piece, covered in canvas and sealed with Mod Podge and wood glue, with 3D printed parts added." width="360" height="640" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:6">Drawn on craft paper, prototyped in cardboard. The cardboard stayed in the finished piece, covered in canvas and sealed with Mod Podge and wood glue, with 3D printed parts added.</p>
-              <figure class="fab-item" style="--ar:0.5625; --col:2">
-                <img src="assets/img-833407843166.jpg" alt="The Backpack, the Build" width="360" height="640" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.75; --col:3">
-                <img src="assets/img-d9e100d6368d.jpg" alt="The Backpack, the Build" width="900" height="1200" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.75; --col:4">
-                <img src="assets/img-5538a350bcb6.jpg" alt="The Backpack, the Build" width="900" height="1200" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.5625; --col:5">
-                <img src="assets/img-8734bb030bee.jpg" alt="The Backpack, the Build" width="360" height="640" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.5625; --col:6">
-                <img src="assets/img-985ebc1d60bb.jpg" alt="The Backpack, the Build" width="360" height="640" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.3333fr 0.75fr">
-              <figure class="fab-item" style="--ar:1.3333; --col:1">
-                <img src="assets/img-d260b5fb1669.jpg" alt="The Backpack, the Build" width="1200" height="900" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.75; --col:2">
-                <img src="assets/img-941c61347e09.jpg" alt="The Backpack, the Build" width="900" height="1200" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </article>
-        </div>
-        <div class="apple-group" aria-labelledby="apple-group-h">
-          <div class="apple-group-head">
-            <h3 id="apple-group-h">Apple Store, Retail Design</h3>
-            <p class="apple-group-intro">My Apple Store work: the Fifth Avenue store pre-visualized before it opened, the glass cube, and the store fixtures.</p>
-          </div>
-        <article class="fab-plate">
-          <h3>Apple Store Fifth Avenue, Pre-Visualization</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.9774fr 1.7766fr">
-              <figure class="fab-item" style="--ar:1.9774; --col:1">
-                <img src="assets/img-27f23e9047c0.jpg" alt="Full-store layout model, built in SketchUp to plan new product launches and events, 2007 to 2014." width="700" height="354" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">Full-store layout model, built in SketchUp to plan new product launches and events, 2007 to 2014.</p>
-              <figure class="fab-item" style="--ar:1.7766; --col:2">
-                <img src="assets/img-28505e6a5158.jpg" alt="Interior view from the same model series." width="700" height="394" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:2; --span:1">Interior view from the same model series.</p>
-            </div>
-            <div class="fab-row-group" style="--cols:2.0231fr 1.7778fr 1.2048fr">
-              <figure class="fab-item" style="--ar:2.0231; --col:1">
-                <img src="assets/img-d2ff983b4ae5.jpg" alt="Wide interior view of the store model, a row of laptops in the foreground." width="700" height="346" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.7778; --col:2">
-                <img src="assets/img-d6526067cd95.jpg" alt="Color interior render of the Apple Store Fifth Avenue." width="1200" height="675" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.2048; --col:3">
-                <img src="assets/img-812fa6018513.jpg" alt="Top-down render of a display table with laptops and stools." width="1200" height="996" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </article>
-        <article class="fab-plate">
-          <h3>The Glass Cube</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.559fr 2.0231fr">
-              <figure class="fab-item" style="--ar:1.559; --col:1">
-                <img src="assets/img-d62de2da7391.jpg" alt="The entrance and the store below it, from the same pre-visualization work." width="700" height="449" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">The entrance and the store below it, from the same pre-visualization work.</p>
-              <figure class="fab-item" style="--ar:2.0231; --col:2">
-                <img src="assets/img-82a05bc7fc0c.jpg" alt="Sales floor view from the same model series." width="700" height="346" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:2; --span:1">Sales floor view from the same model series.</p>
-            </div>
-          </div>
-        </article>
-        <article class="fab-plate">
-          <h3>Store Fixtures (Red Zone Series, 2011)</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.2939fr 1.3035fr 1.2939fr">
-              <figure class="fab-item" style="--ar:1.2939; --col:1">
-                <img src="assets/img-25e0b82a1683.jpg" alt="Genius Bar." width="700" height="541" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">Genius Bar.</p>
-              <figure class="fab-item" style="--ar:1.3035; --col:2">
-                <img src="assets/img-c7abdb55facd.jpg" alt="Cash Wrap POS, modeled to the part." width="700" height="537" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:2; --span:1">Cash Wrap POS, modeled to the part.</p>
-              <figure class="fab-item" style="--ar:1.2939; --col:3">
-                <img src="assets/img-fd2aa5353a63.jpg" alt="Big Acrylic Wedge, iPhone display fixture." width="700" height="541" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:3; --span:1">Big Acrylic Wedge, iPhone display fixture.</p>
-            </div>
-            <div class="fab-row-group" style="--cols:1.3084fr 1.2939fr">
-              <figure class="fab-item" style="--ar:1.3084; --col:1">
-                <img src="assets/img-bf58cd030c71.jpg" alt="Bench." width="700" height="535" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">Bench.</p>
-              <figure class="fab-item" style="--ar:1.2939; --col:2">
-                <img src="assets/img-4abd1bfb4c6c.jpg" alt="Big Acrylic." width="700" height="541" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:2; --span:1">Big Acrylic.</p>
-            </div>
-            <div class="fab-row-group" style="--cols:1.2945fr 1.306fr 1.2939fr">
-              <figure class="fab-item" style="--ar:1.2945; --col:1">
-                <img src="assets/img-5d6cd5b1044d.jpg" alt="Workshop." width="1200" height="927" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:2">Workshop.</p>
-              <figure class="fab-item" style="--ar:1.306; --col:2">
-                <img src="assets/img-cacbfd8b72fe.jpg" alt="Workshop table with displays." width="700" height="536" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.2939; --col:3">
-                <img src="assets/img-b835847ae6d4.jpg" alt="Cash Wrap POS." width="700" height="541" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:3; --span:1">Cash Wrap POS.</p>
-            </div>
-          </div>
-        </article>
-        <article class="fab-plate">
-          <h3>MacBook Air (11-inch, Mid 2011)</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.5982fr 1.1905fr 0.63fr">
-              <figure class="fab-item" style="--ar:1.5982; --col:1">
-                <img src="assets/img-984f7124b4f9.jpg" alt="Modeled in SketchUp, rendered in KeyShot, on the same model MacBook Air." width="700" height="438" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">Modeled in SketchUp, rendered in KeyShot, on the same model MacBook Air.</p>
-              <figure class="fab-item" style="--ar:1.1905; --col:2">
-                <img src="assets/img-e0a7feb46669.jpg" alt="The line model underneath the render." width="700" height="588" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:2; --span:1">The line model underneath the render.</p>
-              <figure class="fab-item" style="--ar:0.63; --col:3">
-                <img src="assets/img-81845f087191.jpg" alt="Top view." width="630" height="1000" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:3; --span:1">Top view.</p>
-            </div>
-          </div>
-        </article>
-        </div>
-        <div class="technasis-group" aria-labelledby="technasis-group-h">
-          <div class="technasis-group-head">
-            <h3 id="technasis-group-h">Technasis</h3>
-            <p class="technasis-group-intro">One project. Every design in this group was made for Technasis, the world the comic ran in: the plane, the stations, the instruments. Different renders, same hardware.</p>
-          </div>
-          <div class="technasis-lead">
-            <img src="assets/img-02225fa7ff6c.jpg" alt="Renders from Technasis: the Solar Striker space plane in orbit, the Micro-Mensa desk covered in props and gear, the cockpit bay, and the cockpit interior." width="1160" height="2116" loading="lazy" />
-            <div class="technasis-lead-body">
-              <p>Technasis was the umbrella I put over designs I already had: the Solar Striker, a low orbit space plane, and the stations it serves, drawn in black and white halftone. Renders of the plane in orbit, its cockpit and avionics, and the Micro-Mensa desk. I also ran them as a comic on Webtoon, information graphics about science and technology. The series is discontinued: I never finished it. My daughter was born, and every panel was a crap ton of work.</p>
-              <div class="card-links">
-                <a class="btn primary" href="https://www.webtoons.com/en/canvas/technasis/list?title_no=23360" target="_blank" rel="noopener">Read on LINE Webtoons</a>
-                <a class="btn primary" href="https://www.behance.net/gallery/48067633/Solar-Striker-low-orbit-space-plane" target="_blank" rel="noopener">View on Behance</a>
-              </div>
-            </div>
-          </div>
-          <article class="fab-plate">
-          <h3>Space Plane, Solar Striker</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.81fr 0.7726fr 0.7726fr">
-              <figure class="fab-item" style="--ar:1.81; --col:1">
-                <img src="assets/img-a5502ec91bd6.jpg" alt="Space Plane, Solar Striker" width="1200" height="663" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-f7dcbe440bc1.jpg" alt="Space Plane, Solar Striker" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:3">
-                <img src="assets/img-c1cb2eabed6a.jpg" alt="Space Plane, Solar Striker" width="700" height="906" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.4037fr">
-              <figure class="fab-item" style="--ar:1.4037; --col:1">
-                <img src="assets/img-6e4df7fa4691.jpg" alt="Top-down view of the space plane held by the manipulator arms" width="1064" height="758" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">The manipulator arms are the same homage to Macross: arms like these grabbed the fighters and launched them. The idea was that the space plane gets serviced in space, and the arms are also what put it on the magnetic launcher it launches from.</p>
-            </div>
-            <h4 class="fab-subhead">Reference</h4>
-            <div class="fab-row-group" style="--cols:1.3913fr 1.4388fr">
-              <figure class="fab-item" style="--ar:1.3913; --col:1">
-                <img src="assets/img-afeff5ea720d.jpg" alt="Macross: Valkyrie fighters held on the ARMD launch arms of the Super Dimension Fortress" width="640" height="460" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.4388; --col:2">
-                <img src="assets/img-0d4fe3cd5a6e.jpg" alt="Studio Nue's design sheet for the Macross ARMD hook arm, the launch arm that grabbed the fighters and put them out" width="1000" height="695" loading="lazy" />
-              </figure>
-              <p class="fab-credit">Reference only, not my work: the Macross launch-arms illustration and Studio Nue's hook-arm design sheet, drawn by the show's own artists.</p>
-            </div>
-          </div>
-        </article>
-          <article class="fab-plate">
-          <h3>Space Plane, Magnetic Launcher</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.8182fr 0.7726fr 0.7726fr">
-              <figure class="fab-item" style="--ar:1.8182; --col:1">
-                <img src="assets/img-003246496776.jpg" alt="Space Plane, Magnetic Launcher" width="1200" height="660" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-2103cda96ce7.jpg" alt="Space Plane, Magnetic Launcher" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:3">
-                <img src="assets/img-9b35b0f57d00.jpg" alt="Space Plane, Magnetic Launcher" width="700" height="906" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </article>
-          <article class="fab-plate">
-          <h3>Cockpit, Technasis: Solar Striker</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.2545fr 1.8868fr">
-              <figure class="fab-item" style="--ar:1.2545; --col:1">
-                <img src="assets/img-5e0503bccbf4.jpg" alt="Rendered cockpit, pre-visualization." width="700" height="558" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">Rendered cockpit, pre-visualization.</p>
-              <figure class="fab-item" style="--ar:1.8868; --col:2">
-                <img src="assets/img-f8a9067cc3f7.jpg" alt="The same cockpit, inked. Pilot at the controls." width="700" height="371" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:2; --span:1">The same cockpit, inked. Pilot at the controls.</p>
-            </div>
-          </div>
-        </article>
-          <article class="fab-plate">
-          <h3>Cockpit, Interiors</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.3245fr 1.6fr">
-              <figure class="fab-item" style="--ar:1.3245; --col:1">
-                <img src="assets/img-9e297293aeaa.jpg" alt="Cockpit, Interiors" width="1200" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.6; --col:2">
-                <img src="assets/img-bf632bc32c23.jpg" alt="Cockpit, Interiors" width="800" height="500" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.6fr">
-              <figure class="fab-item" style="--ar:1.6; --col:1">
-                <img src="assets/img-afac88c57a81.jpg" alt="Modeled in SketchUp, rendered in KeyShot and Photoshop. The pilot is me." width="800" height="500" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">Modeled in SketchUp, rendered in KeyShot and Photoshop. The pilot is me.</p>
-            </div>
-          </div>
-        </article>
-          <article class="fab-plate">
-          <h3>Micro-Mensa, Technasis</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.2474fr">
-              <figure class="fab-item" style="--ar:1.2474; --col:1">
-                <img src="assets/img-30033161e487.jpg" alt="A computer desk: the computer and the screen are built into the desk." width="1200" height="962" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">A computer desk: the computer and the screen are built into the desk.</p>
-            </div>
-          </div>
-        </article>
-          <article class="fab-plate">
-          <h3>Space Station, Interior and Structure</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.3289fr 0.7726fr">
-              <figure class="fab-item" style="--ar:1.3289; --col:1">
-                <img src="assets/img-17942d5c97bc.jpg" alt="Looking down the corridor." width="1200" height="903" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">Looking down the corridor.</p>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-f166253b3819.jpg" alt="Wireframe views: the structure underneath the renders." width="700" height="906" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:2; --span:1">Wireframe views: the structure underneath the renders.</p>
-            </div>
-          </div>
-        </article>
-          <article class="fab-plate">
-          <h3>Space Station</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.81fr 0.7726fr">
-              <figure class="fab-item" style="--ar:1.81; --col:1">
-                <img src="assets/img-8c802f8ad5b2.jpg" alt="Inked render." width="1200" height="663" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">Inked render.</p>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-0f8c6c865dd4.jpg" alt="Space Station Hoganbault, model sheet." width="700" height="906" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:2; --span:1">Space Station Hoganbault, model sheet.</p>
-            </div>
-            <div class="fab-row-group" style="--cols:1.5464fr 1.6fr">
-              <figure class="fab-item" style="--ar:1.5464; --col:1">
-                <img src="assets/img-f5ed10ee6fb5.jpg" alt="The original Brilliant Pebbles: the Lawrence Livermore concept illustration of the SDI Brilliant Pebbles interceptor." width="600" height="388" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.6; --col:2">
-                <img src="assets/img-e8b5a15988e1.jpg" alt="Brilliant Pebbles 2.0. The original was one shot: a small rocket that steered itself into its target and died on impact, built to fight in a sky where nuclear bombs were going off. My concept redesign is a railgun. It stays in orbit and fires inert slugs, electromagnetically, nothing exploding to propel them, so it can shoot more than once." width="1200" height="750" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:2">The original Brilliant Pebbles, the Lawrence Livermore concept (left), next to mine (right). Brilliant Pebbles 2.0. The original was one shot: a small rocket that steered itself into its target and died on impact, built to fight in a sky where nuclear bombs were going off. My concept redesign is a railgun. It stays in orbit and fires inert slugs, electromagnetically, nothing exploding to propel them, so it can shoot more than once.</p>
-            </div>
-            <div class="fab-row-group" style="--cols:0.625fr">
-              <figure class="fab-item" style="--ar:0.625; --col:1">
-                <img src="assets/img-351bd406375a.jpg" alt="Jason German's Brilliant Pebbles 2.0 in space, a planet above it fading to black" width="625" height="1000" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.8575fr 1.9492fr">
-              <figure class="fab-item" style="--ar:1.8575; --col:1">
-                <img src="assets/img-c7b6f8467c8a.jpg" alt="Wireframe front view of the Brilliant Pebbles 2.0 battle satellite" width="1304" height="702" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.9492; --col:2">
-                <img src="assets/img-f4312bc18b6a.jpg" alt="Wireframe underside view of the Brilliant Pebbles 2.0 battle satellite" width="1304" height="669" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </article>
-          <article class="fab-plate">
-          <h3>Microscope with 3D Display</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr 0.7726fr">
-              <figure class="fab-item" style="--ar:0.7726; --col:1">
-                <img src="assets/img-068fad63d334.jpg" alt="Product design study in SketchUp: a microscope with a detachable 3D display, modeled in 2001." width="700" height="906" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">Product design study in SketchUp: a microscope with a detachable 3D display, modeled in 2001.</p>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-242040cff341.jpg" alt="Detail sheet: side elevation and top view." width="700" height="906" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:2; --span:2">Detail sheet: side elevation and top view.</p>
-              <figure class="fab-item" style="--ar:0.7726; --col:3">
-                <img src="assets/img-7b67e464560c.jpg" alt="Microscope with 3D Display" width="700" height="906" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </article>
-          <article class="fab-plate">
-          <h3>Monsterscope</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:0.7726fr 1.7766fr">
-              <figure class="fab-item" style="--ar:0.7726; --col:1">
-                <img src="assets/img-2da35202ce63.jpg" alt="The wireframe sheet, before the render." width="700" height="906" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">The wireframe sheet, before the render.</p>
-              <figure class="fab-item" style="--ar:1.7766; --col:2">
-                <img src="assets/img-660f0a24eedf.jpg" alt="The same model rendered, full view and close-up." width="700" height="394" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:2; --span:1">The same model rendered, full view and close-up.</p>
-            </div>
-            <div class="fab-row-group" style="--cols:1.7812fr">
-              <figure class="fab-item" style="--ar:1.7812; --col:1">
-                <img src="assets/img-7cde2ca7bd46.jpg" alt="Monsterscope" width="700" height="393" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </article>
-          <article class="fab-plate">
-          <h3>Microscope</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.7747fr">
-              <figure class="fab-item" style="--ar:1.7747; --col:1">
-                <img src="assets/img-7e6fbc6e0652.jpg" alt="Microscope" width="1024" height="577" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </article>
-          <article class="fab-plate">
-          <h3>Sonobuoys</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.7778fr">
-              <figure class="fab-item" style="--ar:1.7778; --col:1">
-                <img src="assets/img-e76675df2a56.jpg" alt="Casings for the sonobuoys the Navy uses, recreated in 3D, to use as cargo and as kit-bash parts. The originals started on the original Battlestar Galactica and crossed into Star Trek: The Next Generation with a production designer who had worked on both." width="1200" height="675" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">Casings for the sonobuoys the Navy uses, recreated in 3D, to use as cargo and as kit-bash parts. The originals started on the original Battlestar Galactica and crossed into Star Trek: The Next Generation with a production designer who had worked on both.</p>
-            </div>
-          </div>
-        </article>
-        </div>
-        <article class="fab-plate">
-          <h3>Canon Copier</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr 1.3333fr">
-              <figure class="fab-item" style="--ar:0.7726; --col:1">
-                <img src="assets/img-e29efac290d8.jpg" alt="Model sheet, shaded views and top view." width="700" height="906" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">Model sheet, shaded views and top view.</p>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-09b9ee4c6ccf.jpg" alt="The same machine as pure wireframe." width="700" height="906" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:2; --span:1">The same machine as pure wireframe.</p>
-              <figure class="fab-item" style="--ar:1.3333; --col:3">
-                <img src="assets/img-dd33324ea591.jpg" alt="The same model rendered." width="700" height="525" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:3; --span:1">The same model rendered.</p>
-            </div>
-            <p class="fab-caption">I modeled this one at Splat Ink, for their website, off a copier in the office. The whole office watched. I model the way other people sketch, fast.</p>
-          </div>
-        </article>
-        <article class="fab-plate">
-          <h3>Car Media Device</h3>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.7778fr">
-              <figure class="fab-item" style="--ar:1.7778; --col:1">
-                <img src="assets/img-0e5b39446fc5.jpg" alt="An in-car media player, micro SD, for music." width="1200" height="675" loading="lazy" />
-              </figure>
-              <p class="fab-caption" style="--col:1; --span:1">An in-car media player, micro SD, for music.</p>
-            </div>
-          </div>
-        </article>
-        <article class="fab-plate">
-          <h3>Japanese Classroom</h3>
-          <p>In my spare time in Japan I started modeling the components of my classroom. The media projector we used every day, down to the cooling fan inside; that one is unfinished. The school desk, the iconic one every Japanese kid sits at, I finished.</p>
-          <div class="fab-grid">
-            <div class="fab-row-group" style="--cols:1.1457fr 0.7726fr 0.7726fr">
-              <figure class="fab-item" style="--ar:1.1457; --col:1">
-                <img src="assets/img-df01f5a89457.jpg" alt="The media projector modeled in green, lid open, seen from below: the control panel, the vents, and the fold-out support" width="700" height="611" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-e8054932af74.jpg" alt="Model sheet of the media projector: shaded and transparent views of the wedge body, with the cooling fan visible behind its grill" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:3">
-                <img src="assets/img-b4bd9c56369d.jpg" alt="Transparent views of the media projector from the top, side, and bottom, the internal fan and vents showing through the shell" width="700" height="906" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.5453fr 1.5453fr">
-              <figure class="fab-item" style="--ar:1.5453; --col:1">
-                <img src="assets/img-d0df2502b665.jpg" alt="Close-up of the projector's underside: the ports and the control cluster" width="700" height="453" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.5453; --col:2">
-                <img src="assets/img-90d5d4acc8f4.jpg" alt="Close-up of the control ball, ringed by its buttons" width="700" height="453" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.5453fr 1.5453fr">
-              <figure class="fab-item" style="--ar:1.5453; --col:1">
-                <img src="assets/img-833623a85248.jpg" alt="The top control panel: a round pad ringed by four buttons" width="700" height="453" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.5453; --col:2">
-                <img src="assets/img-00bca45ba217.jpg" alt="Close-up of the vent slots and the recessed underside of the projector" width="700" height="453" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.5453fr 1.5453fr">
-              <figure class="fab-item" style="--ar:1.5453; --col:1">
-                <img src="assets/img-b3884b22c1ab.jpg" alt="Close-up of the latch and hinge detail on the projector body" width="700" height="453" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.5453; --col:2">
-                <img src="assets/img-9963e512fddd.jpg" alt="The cooling fan inside the projector, seen through its grill" width="700" height="453" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.5453fr 1.5453fr">
-              <figure class="fab-item" style="--ar:1.5453; --col:1">
-                <img src="assets/img-282690c81f04.jpg" alt="Extreme close-up of the projector's perforated grill, rows of round holes in the green body" width="700" height="453" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:1.0558fr 1.5556fr 0.7726fr">
-              <figure class="fab-item" style="--ar:1.0558; --col:1">
-                <img src="assets/img-9c71be7ed957.jpg" alt="The Japanese school desk, rendered: light wood top, the storage box underneath, and height-adjustable legs" width="700" height="663" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:1.5556; --col:2">
-                <img src="assets/img-dedd25d5a79a.jpg" alt="The same school desk as voxel art: orange top with a microscope and two flasks on it, its chair behind, on a teal ground" width="700" height="450" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:3">
-                <img src="assets/img-4ae6ec518ee8.jpg" alt="Model sheet of the Japanese school desk and its chair, drawn from every side" width="700" height="906" loading="lazy" />
-              </figure>
-            </div>
-            <div class="fab-row-group" style="--cols:0.7726fr 0.7726fr">
-              <figure class="fab-item" style="--ar:0.7726; --col:1">
-                <img src="assets/img-463da5b6022d.jpg" alt="Transparent close-ups from underneath the school desk, showing the fittings under the top" width="700" height="906" loading="lazy" />
-              </figure>
-              <figure class="fab-item" style="--ar:0.7726; --col:2">
-                <img src="assets/img-4835f81f9472.jpg" alt="The desk's height adjustment bolt, close up, and the numbered holes it locks into" width="700" height="906" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </article>
       </section>
 
       <section aria-labelledby="record-h">
@@ -2046,7 +1161,7 @@
             <div class="when">2007 to 2014</div>
             <div>
               <h3>Specialist and Computer Programmer, <span class="org">Apple</span></h3>
-              <p>Hybrid role at Apple's 24-hour Fifth Avenue store in New York City: floor specialist work plus special projects handed to me on top of it. One of about 12 overnight iKnights, the overnight crew's nickname, not a selected program. Projects included software development and branded lock-screen apps for special events. Unix work covered maintaining the demo computers and their network, and recovering data off failing drives, bypassing the Finder with the cp command to copy files out before the drive died. I built detailed scale 3D models of the Fifth Avenue store to plan product launches. Internal reports at the time: <strong>+15% sales and a 20% shrinkage reduction</strong>.</p>
+              <p>Hybrid role at Apple's 24-hour Fifth Avenue store in New York City: floor specialist work plus special projects handed to me on top of it. One of about 12 overnight iKnights, the overnight crew's nickname, not a selected program. Projects included software development and branded lock-screen apps for special events. Unix work covered maintaining the demo computers and their network, and recovering data off failing drives, bypassing the Finder with the cp command to copy files out before the drive died. I built detailed scale 3D models of the Fifth Avenue store to plan product launches.</p>
               <figure class="job-work">
                 <img src="assets/img-acea52f41694.jpg" alt="Three views of Jason's Apple Store Fifth Avenue pre-visualization models: an interior render of an iMac wall bay, a white display table model with laptops, and a top-down model of the full store floor plan" width="2297" height="460" loading="lazy" />
                 <figcaption class="job-caption">Apple Store Fifth Avenue, the pre-visualization models built to plan product launches: interior render, display table model, and the full floor plan.</figcaption>
@@ -2102,14 +1217,14 @@
             <div class="when">1999 to 2007</div>
             <div>
               <h3>Additional Experience</h3>
-              <p>Freelance and full-time design and web work alongside the Finali years: computer graphic artist for Levi Strauss &amp; Co. (2000 to 2001), freelance web development including Kennel Kings and its Miva Merchant payment system, plus retail years at Virgin Megastore (loss prevention, the cash office, and floater support across departments, including setting up the network for the CD listening stations), Borders Books (started in undercover loss prevention, then a floor retail associate after the move to New York in 2005), and Starbucks.</p>
+              <p>Freelance and full-time design and web work alongside the Finali years: computer graphic artist for Levi Strauss &amp; Co. (2000 to 2001), freelance web development including Kennel Kings and its Miva Merchant payment system, plus retail years at Virgin Megastore (loss prevention, the cash office, and floater support across departments, including setting up the network for the CD listening stations).</p>
             </div>
           </div>
           <div class="job">
             <div class="when">2006</div>
             <div>
               <h3>Firestorm</h3>
-              <p>Built the first audio-reactive screensaver, insects that respond to live sound, in Quartz Composer. Front-paged on VersionTracker, featured in Japan's Mac Fan and MacPeople magazines and bundled on their cover CDs, and a long run on Apple's Top 10 downloads list before the App Store existed.</p>
+              <p>Built an early audio-reactive screensaver, insects that respond to live sound, in Quartz Composer. Front-paged on VersionTracker, featured in Japan's Mac Fan and MacPeople magazines and bundled on their cover CDs, and a long run on Apple's Top 10 downloads list before the App Store existed.</p>
               <figure class="job-work">
                 <img src="assets/img-7ba2893df1b9.jpg" alt="Three views of Firestorm 2 side by side: the splash screen, its title in gold lettering over a swarm of orange and pink moth-like insects on white with jasongerman.com and a 2006 copyright line, then two frames from Jason's video of Firestorm running, glowing colored lights and arcs of light trails on black" width="3619" height="900" loading="lazy" />
                 <figcaption class="job-caption">Firestorm 2 (2006), the audio-reactive screensaver: the splash screen, and two frames from my video of it running.</figcaption>
@@ -2129,11 +1244,11 @@
                 <div class="pet-strip">
                   <div class="pet"><img src="assets/img-0d4035f0c331.jpg" alt="Pizza, the pepperoni slice deskpet on its own" width="104" height="224" loading="lazy" /><span>Pizza</span></div>
                   <div class="pet"><img src="assets/img-e24e25187c90.jpg" alt="Latte, the takeaway coffee cup deskpet on its own" width="98" height="230" loading="lazy" /><span>Latte</span></div>
-                  <div class="pet"><img src="assets/img-91c3b74383c0.jpg" alt="Triber, the green-haired figure deskpet on its own" width="130" height="242" loading="lazy" /><span>Triber</span></div>
+                  
                   <div class="pet"><img src="assets/img-3040840a3d11.jpg" alt="Dead Mac, the cracked-screen Mac deskpet on its own" width="114" height="180" loading="lazy" /><span>Dead Mac</span></div>
-                  <div class="pet"><img src="assets/img-2653b758180d.jpg" alt="Log, the wooden log deskpet on its own" width="106" height="172" loading="lazy" /><span>Log</span></div>
+                  
                 </div>
-                <figcaption class="job-caption">Deskpets (1999), frames from the video of them running: the full set on the desktop, Pizza at BigSlice size, and each pet on its own.</figcaption>
+                <figcaption class="job-caption">Deskpets (1999), frames from the video of them running: the full set on the desktop, Pizza at BigSlice size, and Pizza, Latte, and Dead Mac on their own.</figcaption>
               </figure>
             </div>
           </div>
@@ -2146,9 +1261,9 @@
                 <div class="game-strip">
                   <div class="game-frame"><img src="assets/img-8dcfd6b05467.jpg" alt="Jet Moto 3 cinematic: a racer leaning a red jet bike through a canyon turn" width="1440" height="940" loading="lazy" /><span>Jet Moto 3 (1999)</span></div>
                   <div class="game-frame"><img src="assets/img-41c378e88e7a.jpg" alt="Jet Moto 3 cinematic: a close-up of a female racer" width="1440" height="940" loading="lazy" /><span>Jet Moto 3 (1999)</span></div>
-                  <div class="game-frame"><img src="assets/img-0b4e8e2fdada.jpg" alt="Jet Moto 3 cinematic: a racer riding up the canyon wall, thrusters glowing" width="1440" height="940" loading="lazy" /><span>Jet Moto 3 (1999)</span></div>
+                  
                   <div class="game-frame"><img src="assets/img-4631e1465916.jpg" alt="Twisted Metal 4 cinematic: Sweet Tooth behind the wheel of his truck" width="1134" height="656" loading="lazy" /><span>Twisted Metal 4 (1999)</span></div>
-                  <div class="game-frame"><img src="assets/img-c8f722937469.jpg" alt="Twisted Metal 4 cinematic: a black-and-white extreme close-up of Sweet Tooth's eyes and red nose" width="1134" height="656" loading="lazy" /><span>Twisted Metal 4 (1999)</span></div>
+                  
                   <div class="game-frame"><img src="assets/img-bd4e1d76ac29.jpg" alt="Twisted Metal 4 cinematic: Sweet Tooth dancing in his carnival ring, from the endings" width="1280" height="720" loading="lazy" /><span>Twisted Metal 4 (1999)</span></div>
                 </div>
               </figure>
@@ -2158,7 +1273,7 @@
             <div class="when">1999</div>
             <div>
               <h3>Video Game Design Instructor, <span class="org">Academy of Art University</span></h3>
-              <p>Taught video game design the summer after I graduated: set design, prop design, and character design for games, and trained students in LightWave.</p>
+              <p>Taught video game design in the summer of 1999: set design, prop design, and character design for games, and trained students in LightWave.</p>
             </div>
           </div>
           <div class="job">
@@ -2179,9 +1294,50 @@
             <div class="when">1997 to 1998</div>
             <div>
               <h3>Art Instructor, <span class="org">Under the Spotlight Youth Academy</span></h3>
-              <p>Taught art to kids from 5 to 18 while I was still in school myself, rotating through set design, illustration, painting, and sculpture.</p>
+              <p>Taught art to kids from 5 to 18 years old while I was still in school myself, rotating through set design, illustration, painting, and sculpture.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="more-work-h">
+        <div class="sec-head"><h2 id="more-work-h">More work</h2></div>
+        <div class="more-list">
+          <a class="more-item" href="https://store.steampowered.com/app/2139080/" target="_blank" rel="noopener">
+            <img src="assets/img-bd4b8c3b31ab.jpg" alt="Four views of Database: Gates from its Steam page: the title screen, the GATES analysis interface, and the FIG. 1 and FIG. 2 anatomical diagrams of the Gates organism" width="5295" height="1000" loading="lazy" />
+            <div>
+              <h3>Database: Gates</h3>
+              <p>Integument's companion on Steam, a second game in its own right: one organism in depth, with anatomical diagrams, a glossary, and ultrastructural analysis.</p>
+            </div>
+          </a>
+          <a class="more-item" href="https://github.com/mematron/ISS-Tracker" target="_blank" rel="noopener">
+            <img src="assets/img-2b347efc9e50.jpg" alt="Three frames from the Orbital demo video: the ORBITAL title screen and, below, the live tracker map with the station's position, altitude, and velocity" width="1160" height="1094" loading="lazy" />
+            <div>
+              <h3>Orbital</h3>
+              <p>A real-time tracker for the International Space Station, built in Processing: the Earth plotted from coordinates, all math and code, and the station's position, altitude, and velocity updated live from telemetry.</p>
+            </div>
+          </a>
+          <a class="more-item" href="https://www.behance.net/gallery/52447609/Jarhead-Zero-Zero" target="_blank" rel="noopener">
+            <img src="assets/img-3c7e1d815ba4.jpg" alt="Jarhead Zero Zero: a head in a jar, the robot body it rides on, and a sheet of facial expressions" width="4633" height="1000" loading="lazy" />
+            <div>
+              <h3>Jarhead Zero Zero</h3>
+              <p>Character and machine design in 3D: a head in a jar, the robot body it rides on, and a full sheet of facial expressions.</p>
+            </div>
+          </a>
+          <div class="more-item">
+            <img src="assets/img-b19940b0a98e.jpg" alt="Views of the Consciousness OS Manual: its cover, the System Architecture and Glossary pages, and the printed metal cards made for it" width="6547" height="1000" loading="lazy" />
+            <div>
+              <h3>Consciousness OS Manual</h3>
+              <p>The companion book to BIOS of Being: reality itself as the operating system, the mind as its processes. A physical copy is in the San Diego Central Library's permanent collection.</p>
+            </div>
+          </div>
+          <a class="more-item" href="https://mematron.hearnow.com/" target="_blank" rel="noopener">
+            <img src="assets/img-afc219d452f5.jpg" alt="Two views of BIOS_OS: The Sonification Cycle: the album cover and its HearNow page" width="1200" height="1764" loading="lazy" />
+            <div>
+              <h3>BIOS_OS: The Sonification Cycle</h3>
+              <p>The soundtrack to BIOS of Being: 24 tracks, about 76 minutes, translating the Consciousness OS Manual into song, section by section.</p>
+            </div>
+          </a>
         </div>
       </section>
 
@@ -2246,8 +1402,6 @@
               <span class="chip">Branding &amp; Identity</span>
               <span class="chip">Typography</span>
               <span class="chip">Iconography</span>
-              <span class="chip">Logo Design</span>
-              <span class="chip">Advertising</span>
               <span class="chip">Art Direction</span>
               <span class="chip">Creative Direction</span>
               <span class="chip">Technical Design</span>
@@ -2260,8 +1414,6 @@
               <span class="chip">Interactive Media</span>
               <span class="chip">Narrative</span>
               <span class="chip">Rapid Prototyping</span>
-              <span class="chip">Visual Merchandising</span>
-              <span class="chip">Print Production</span>
             </div>
           </div>
           <div class="skill-group">
@@ -2301,10 +1453,7 @@
               <span class="chip">3D Printing</span>
               <span class="chip">Laser Cutting</span>
               <span class="chip">Dye Sublimation</span>
-              <span class="chip">Data Recovery</span>
               <span class="chip">Teaching</span>
-              <span class="chip">Technical Support</span>
-              <span class="chip">Information Technology</span>
             </div>
           </div>
         </div>
@@ -2447,7 +1596,8 @@
         // On load the pill first shows the last count this browser
         // fetched, stored in localStorage. A successful fetch updates
         // both the pill and the stored value. With no stored value and
-        // no feed, the pill keeps its dash placeholder.
+        // no feed, the pill keeps the static fallback printed in the
+        // span ("5,000,000+"), which a stored or live count replaces.
         var stepEl = document.getElementById('arminta-step-count');
         var stepStorageKey = 'arminta-step-count';
         function showStepCount(num) {
